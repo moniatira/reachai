@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Conversational AI Appointment Booking for Shopify · ReachAI</title>
+<meta name="description" content="Add conversational AI appointment booking to Shopify. Answer customer questions and book into Google Calendar, Outlook, or Calendly with a one-line embed.">
+<link rel="canonical" href="https://reachaiapp.com/shopify-ai-booking.html">
+<meta property="og:title" content="Conversational AI Appointment Booking for Shopify · ReachAI">
+<meta property="og:description" content="Add conversational AI appointment booking to Shopify. Answer customer questions and book into Google Calendar, Outlook, or Calendly with a one-line embed.">
+<meta property="og:url" content="https://reachaiapp.com/shopify-ai-booking.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://reachaiapp.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ReachAI — Free AI chat that answers questions and books straight into your calendar (Google Calendar, Outlook, Calendly)">
+<meta property="og:site_name" content="ReachAI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Conversational AI Appointment Booking for Shopify · ReachAI">
+<meta name="twitter:description" content="Add conversational AI appointment booking to Shopify. Answer customer questions and book into Google Calendar, Outlook, or Calendly with a one-line embed.">
+<meta name="twitter:image" content="https://reachaiapp.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23175A74'/%3E%3Cstop offset='0.5' stop-color='%232C7E9B'/%3E%3Cstop offset='1' stop-color='%235CA8C0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M27 19a2 2 0 0 1-2 2H12l-5 5V9a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z' fill='white'/%3E%3Ccircle cx='12.5' cy='14' r='1.5' fill='%23175A74'/%3E%3Ccircle cx='17' cy='14' r='1.5' fill='%23175A74'/%3E%3Ccircle cx='21.5' cy='14' r='1.5' fill='%23175A74'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ReachAI",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "url": "https://reachaiapp.com/shopify-ai-booking.html",
+  "image": "https://reachaiapp.com/og-image.png",
+  "description": "Conversational AI appointment booking for Shopify stores, with calendar sync to Google Calendar, Outlook, or Calendly.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "Free during early access. No credit card required. No trial expiration."
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is this different from a Shopify date-picker app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A date picker asks the shopper to choose a slot. ReachAI can answer questions first, then book the appointment into Google Calendar, Outlook, or Calendly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I paste the code on Shopify?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the Shopify admin, open Online Store, then Themes, then Edit code. Open theme.liquid and paste the embed line just before the closing body tag."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is ReachAI a Shopify App Store app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It installs as a one-line embed on the theme. You manage the assistant and calendar in ReachAI."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a Shopify store that sells services use this?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It is meant for appointment-based offers on Shopify, such as fittings, consultations, classes, or service add-ons, as well as stores that need to answer questions and book time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it replace Shopify checkout?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. ReachAI books appointments. Product checkout stays in Shopify."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="banner">
+  Free during early access — <strong>no credit card, no trial limit</strong> · <a href="pricing.html">See what’s included →</a>
+</div>
+
+<header>
+  <div class="container">
+    <div class="nav">
+      <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="#fff"/><circle cx="8.5" cy="10" r="1.15" fill="#175A74"/><circle cx="12" cy="10" r="1.15" fill="#175A74"/><circle cx="15.5" cy="10" r="1.15" fill="#175A74"/></svg></span>ReachAI</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="site-nav">
+        <a href="index.html">Product</a>
+        <a href="integrations.html">Integrations</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="demo.html">Demo</a>
+        <a href="guides.html" class="active">Guides</a>
+        <a href="provider.html" class="nav-signin-mobile">Sign in</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="provider.html" class="btn btn-ghost btn-sm">Sign in</a>
+        <a href="get-started.html" class="btn btn-primary btn-sm">Get started free</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="guide-hero">
+  <div class="container">
+    <div class="eyebrow">Shopify</div>
+    <h1>Conversational AI appointment booking for Shopify.</h1>
+    <p class="hero-sub">Answer customer questions and book appointments into Google Calendar, Outlook, or Calendly. A one-line embed for Shopify stores that need more than a static date picker.</p>
+    <div class="hero-cta-row">
+      <a href="get-started.html" class="btn btn-primary btn-lg">Get started free →</a>
+      <a href="demo.html" class="btn btn-ghost btn-lg">Try the live demo</a>
+    </div>
+    <div class="hero-meta">
+      <span><span class="check">✓</span> Free during early access</span>
+      <span><span class="check">✓</span> No credit card needed</span>
+      <span><span class="check">✓</span> Web chat books 24/7</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container guide-wrap">
+    <p class="guide-note">Shopify install is a one-line theme embed. ReachAI books appointments. It does not replace Shopify checkout.</p>
+    <h2>A date picker cannot answer the question that blocks the booking</h2>
+    <p>Many Shopify appointment apps show a calendar grid and wait. That works when the shopper already knows the service, the duration, and the location. It fails when they need to ask whether a fitting is available this week, whether a class is beginner-friendly, or whether a consultation can happen after work.</p>
+    <p>ReachAI is conversational booking for those cases. The chat answers from your services and notes, checks the calendar you already use, and writes the appointment to Google Calendar, Outlook, or Calendly. Shopify remains the store. ReachAI handles the conversation and the calendar booking.</p>
+
+    <h2>Static date pickers vs conversational booking</h2>
+    <ul>
+      <li><strong>Date-picker apps</strong> collect a time. They usually cannot explain a service or handle a follow-up question in the same flow.</li>
+      <li><strong>ReachAI web chat</strong> answers the question, offers an open time, and books it. The shopper does not have to leave the conversation to hunt for a scheduler.</li>
+    </ul>
+    <p>If you only need a silent slot picker, a date-picker app may be enough. If visitors ask questions before they commit, conversational booking is the better fit.</p>
+
+    <h2>How to add ReachAI to Shopify</h2>
+    <ol>
+      <li><a href="get-started.html">Get started free</a> and connect Google Calendar, Outlook, or Calendly.</li>
+      <li>Copy the one-line embed code.</li>
+      <li>In Shopify admin, go to <strong>Online Store → Themes → Edit code</strong>.</li>
+      <li>Open <strong>theme.liquid</strong>.</li>
+      <li>Paste the code just before <code>&lt;/body&gt;</code>.</li>
+      <li>Save, then open the live storefront and confirm the chat bubble appears.</li>
+    </ol>
+    <p>Edit a duplicate theme first if you want a safer rollout. The embed is one script tag. You can remove it the same way if you need to.</p>
+
+    <h2>What ReachAI does not do on Shopify</h2>
+    <p>It does not replace product checkout, inventory, or shipping. It does not list itself as a native Shopify App Store app. Voice answering is still in testing. Use it for questions and appointment booking, then keep commerce in Shopify.</p>
+    <p>See a sample conversation on the <a href="demo.html">live demo</a>.</p>
+
+    <h2>Calendar sync</h2>
+    <p>Appointments land on the calendar you connect, which is usually easier for a small team than a booking that lives only inside a Shopify app. Read the <a href="google-calendar-ai-booking.html">Google Calendar guide</a> for the connection details.</p>
+
+    <h2>Related guides</h2>
+    <div class="related-guides">
+        <a href="ai-appointment-booking-chat.html">Free AI appointment booking chat</a>
+        <a href="google-calendar-ai-booking.html">Google Calendar AI booking</a>
+        <a href="squarespace-ai-booking.html">Squarespace AI booking chat</a>
+        <a href="wix-ai-booking.html">Wix AI booking chat</a>
+        <a href="guides.html">All guides</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" style="background:var(--paper)">
+  <div class="container" style="max-width:760px">
+    <h2 style="margin-bottom:32px;text-align:center;font-size:30px">FAQ</h2>
+    <div class="faq-list">
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <h3>How is this different from a Shopify date-picker app?</h3>
+        <p>A date picker asks the shopper to choose a slot. ReachAI can answer questions first, then book the appointment into Google Calendar, Outlook, or Calendly.</p>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <h3>Where do I paste the code on Shopify?</h3>
+        <p>In the Shopify admin, open Online Store, then Themes, then Edit code. Open theme.liquid and paste the embed line just before the closing body tag.</p>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <h3>Is ReachAI a Shopify App Store app?</h3>
+        <p>No. It installs as a one-line embed on the theme. You manage the assistant and calendar in ReachAI.</p>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <h3>Can a Shopify store that sells services use this?</h3>
+        <p>Yes. It is meant for appointment-based offers on Shopify, such as fittings, consultations, classes, or service add-ons, as well as stores that need to answer questions and book time.</p>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <h3>Does it replace Shopify checkout?</h3>
+        <p>No. ReachAI books appointments. Product checkout stays in Shopify.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>Let visitors book while you work.</h2>
+    <p>Free during early access. No credit card. Set up web chat and start taking bookings.</p>
+    <div class="cta-row">
+      <a href="get-started.html" class="btn btn-primary btn-lg">Get started free</a>
+      <a href="demo.html" class="btn btn-ghost btn-lg">Try the live demo</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="#fff"/><circle cx="8.5" cy="10" r="1.15" fill="#175A74"/><circle cx="12" cy="10" r="1.15" fill="#175A74"/><circle cx="15.5" cy="10" r="1.15" fill="#175A74"/></svg></span>ReachAI</a>
+        <p>24/7 AI web chat that books appointments into Google Calendar, Outlook, or Calendly. Voice is coming soon.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="demo.html">Live demo</a>
+        <a href="provider.html">Provider portal</a>
+        <a href="integrations.html">Integrations</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="guides.html">Guides</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="get-started.html">Get started</a>
+        <a href="index.html">Home</a>
+        <a href="mailto:hello@reachaiapp.com">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="mailto:hello@reachaiapp.com?subject=Security%20inquiry">Security</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© ReachAI 2026</span>
+      <span>GDPR compliant · TLS in transit · AES-256 at rest</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
