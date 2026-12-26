@@ -1,117 +1,54 @@
-# ReachAI — Deploy Guide
+# ReachAI
 
-Self-serve AI scheduling platform for SMBs. Voice + chat,
-connected to Google Calendar, Outlook, or Calendly.
+Self-serve AI front desk for appointment-based businesses. **Free during early access.**
 
-## What's in this zip
+ReachAI answers website visitors 24/7 in web chat and books real appointments into Google Calendar, Outlook, or Calendly. Voice is in testing and is not available on new accounts yet.
+
+Live site: [https://reachaiapp.com](https://reachaiapp.com)
+
+## What's in this repo
 
 ```
-reachai/
-├── index.html         Landing page
-├── integrations.html  3 calendar systems + 2 channels detail
-├── provider.html      Self-serve dashboard (6 tabs)
-├── pricing.html       3 tiers: $49 / $129 / $349
-├── get-started.html   5-step setup wizard
-├── demo.html          Interactive demo of all channels
-└── styles.css         Shared design system
+index.html         Landing page
+demo.html          Live interactive salon widget + setup preview
+pricing.html       Free early access
+integrations.html  Calendar integrations
+get-started.html   Setup wizard
+provider.html      Provider dashboard
+privacy.html       Privacy policy
+terms.html         Terms of service
+404.html           Not-found page
+styles.css         Shared design system
+wizard.js          Onboarding wizard
 ```
 
 ## Brand
 
 - Name: **ReachAI**
 - Tagline: **Your business, always answered.**
-- Primary color: indigo `#534AB7`
-- Logo mark: `R∙` (compact, works at any size)
+- Primary color: teal `#175A74`
+- Domain: `reachaiapp.com`
 
-## Option A — Replace existing bookring repo content
+## Local preview
 
-This keeps your existing GitHub Pages URL working while the rebrand
-catches up. Best for soft launch.
+This is a static GitHub Pages site. From the repo root:
 
-```powershell
-# Navigate to your local clone of the bookring repo
-cd C:\path\to\bookring-repo
-
-# Delete the old files
-rm index.html, integrations.html, provider.html, pricing.html, get-started.html, demo.html, styles.css
-
-# Copy in the new ReachAI files
-# (extract this zip and copy all 7 files into the repo root)
-
-# Commit and push
-git add .
-git commit -m "rebrand: BookRing → ReachAI, voice + chat + 3 calendar integrations"
-git push origin main
+```bash
+python3 -m http.server 8080
 ```
 
-Your URL `https://moniatira.github.io/bookring/` will serve the new
-ReachAI site within 1–2 minutes.
+Then open `http://127.0.0.1:8080/`.
 
-## Option B — Create a fresh ReachAI repo (recommended)
+The live booking widget on the homepage and demo page loads from `https://reachai-api.onrender.com/v1/widget/demo-salon.js`.
 
-Clean break from the bookring name in the URL too.
+## GitHub Pages
 
-```powershell
-# Create new repo on GitHub called 'reachai' or 'reachai-site'
-gh repo create reachai --public --description "ReachAI — AI front desk for SMBs"
+1. Serve from the `main` branch / repo root.
+2. Custom domain is set in `CNAME` (`reachaiapp.com`).
+3. `404.html` is used automatically by GitHub Pages for missing paths.
 
-# Clone it locally
-git clone https://github.com/moniatira/reachai.git
-cd reachai
+## Early access
 
-# Copy all 7 files into this folder, then:
-git add .
-git commit -m "init: ReachAI site — voice, chat + 3 calendar integrations"
-git push origin main
-
-# Enable GitHub Pages in repo settings → Pages → Source: main branch / root
-```
-
-New URL: `https://moniatira.github.io/reachai/`
-
-## Option C — Custom domain
-
-Once you've claimed `reachai.com` (or any other domain):
-
-1. Create a `CNAME` file in the repo root containing your domain:
-   ```
-   reachai.com
-   ```
-2. At your DNS provider, add CNAME record pointing to `moniatira.github.io`
-3. In GitHub Settings → Pages, set the custom domain to `reachai.com`
-4. Enable "Enforce HTTPS"
-
-DNS propagation takes 1–24 hours.
-
-## What changed from BookRing
-
-| Aspect | BookRing | ReachAI |
-|--------|----------|---------|
-| Brand name | BookRing | ReachAI |
-| Tagline | Every ring becomes a booking | Your business, always answered |
-| Logo mark | BR | R∙ |
-| Channels | Phone + chat (2) | Voice + chat (2) |
-| Calendar integrations | Generic mention | Google, Outlook, Calendly (3 specific) |
-| Dashboard | Stub page | 6 configurable tabs (Overview/Assistant/Channels/Calendar/Services/Embed) |
-| Pricing | 1 plan generic | 3 tiers ($49/$129/$349) |
-| Onboarding | Sign-up link | Full 5-step interactive wizard |
-| Demo | Single phone example | Interactive demo (voice/chat) |
-
-## Brand assets that need replacing if you keep the old repo
-
-Search and replace these tokens in any other places they appear
-(blog posts, social profiles, email signatures):
-
-- `BookRing` → `ReachAI`
-- `bookring.io` → `reachai.com`
-- `Every ring becomes a booking` → `Your business, always answered`
-- `BR` logo → `R∙` logo
-
-## Need to update favicon
-
-The HTML uses an inline SVG favicon — no separate file needed.
-The "R∙" mark renders cleanly at 16px in browser tabs.
-
----
+ReachAI is free while we validate demand with real businesses. No credit card is required. Early users will get advance notice before any paid plans are introduced.
 
 © ReachAI 2026

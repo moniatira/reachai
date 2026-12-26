@@ -4,7 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Provider Dashboard · ReachAI</title>
+<meta name="description" content="Sign in to your ReachAI dashboard to manage web chat, calendar connections, and bookings. Free during early access.">
+<link rel="canonical" href="https://reachaiapp.com/provider.html">
+<meta property="og:title" content="Provider Dashboard · ReachAI">
+<meta property="og:description" content="Sign in to your ReachAI dashboard to manage web chat, calendar connections, and bookings. Free during early access.">
+<meta property="og:url" content="https://reachaiapp.com/provider.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Provider Dashboard · ReachAI">
+<meta name="twitter:description" content="Sign in to your ReachAI dashboard to manage web chat, calendar connections, and bookings. Free during early access.">
 <link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   body{background:var(--paper)}
   .dash-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:24px;overflow-x:auto}
@@ -27,11 +38,17 @@
   <div class="container">
     <div class="nav">
       <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="#fff"/><circle cx="8.5" cy="10" r="1.15" fill="#175A74"/><circle cx="12" cy="10" r="1.15" fill="#175A74"/><circle cx="15.5" cy="10" r="1.15" fill="#175A74"/></svg></span>ReachAI</a>
-      <nav class="main-nav">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="site-nav">
         <a href="index.html">Product</a>
         <a href="integrations.html">Integrations</a>
-        <a href="pricing.html">Pricing</a>      </nav>
-      <div style="display:flex;align-items:center;gap:10px">
+        <a href="pricing.html">Pricing</a>
+        <a href="demo.html">Demo</a>
+        <a href="provider.html" class="nav-signin-mobile">Sign in</a>
+      </nav>
+      <div class="nav-actions">
         <span style="font-size:13px;color:var(--text-muted)" id="dash-workspace-label">Loading…</span>
         <div style="width:32px;height:32px;border-radius:50%;background:var(--indigo);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600" id="dash-user-initials">?</div>
       </div>
@@ -61,14 +78,13 @@
     </div>
     <div class="sidebar-section">
       <h4>Account</h4>
-      <a href="#" onclick="billingSoon();return false">💳 Billing</a>
+      <a href="pricing.html">Free early access</a>
       <a href="index.html" onclick="signOut()">↗ Sign out</a>
     </div>
-    <!-- Real trial state, populated from /v1/workspaces/{slug}. There is no
-         booking quota or plan assignment yet, so nothing here is invented. -->
+    <!-- Free early access — no paid plan or trial clock. -->
     <div class="sidebar-tier">
-      <div class="tier-label" id="tier-label">Free trial</div>
-      <div class="tier-usage" id="tier-usage">Checking…</div>
+      <div class="tier-label" id="tier-label">Free early access</div>
+      <div class="tier-usage" id="tier-usage">No credit card required</div>
     </div>
   </aside>
 
@@ -111,9 +127,9 @@
           <div class="metric-change" id="dash-cal-metric-sub"></div>
         </div>
         <div class="metric">
-          <div class="metric-label">Trial status</div>
-          <div class="metric-value" style="font-size:16px" id="dash-trial-metric">—</div>
-          <div class="metric-change" id="dash-trial-sub"></div>
+          <div class="metric-label">Access</div>
+          <div class="metric-value" style="font-size:16px" id="dash-trial-metric">Free early access</div>
+          <div class="metric-change" id="dash-trial-sub">No credit card required</div>
         </div>
       </div>
 
@@ -149,7 +165,7 @@
         <div class="form-group">
           <label>Assistant name</label>
           <input type="text" id="asst-name" placeholder="Sarah">
-          <div class="hint">What callers and chatters hear or see when greeting starts.</div>
+          <div class="hint">What visitors see when the web chat greeting starts.</div>
         </div>
         <div class="form-group">
           <label>Greeting</label>
@@ -215,33 +231,20 @@
     </div>
 
     <div id="channels" class="tab-panel">
-      <div style="background:var(--indigo-50);border:1px solid #C8C5F5;border-radius:10px;padding:12px 16px;font-size:13px;color:var(--indigo);margin-bottom:20px;display:flex;align-items:center;gap:10px">
-        <strong>Coming soon</strong> — channel management from the dashboard is in progress. Voice and web chat are live via the embed code.
+      <div style="background:var(--indigo-50);border:1px solid var(--indigo-100);border-radius:10px;padding:12px 16px;font-size:13px;color:var(--indigo);margin-bottom:20px">
+        Web chat is live through your embed code. Voice is still in testing and is not available on new accounts.
       </div>
-      <h3 style="margin-bottom:18px">Pick where customers can reach you</h3>
-
-      <div class="channel-toggle on" onclick="this.classList.toggle('on')">
-        <div class="channel-toggle-info">
-          <div class="channel-toggle-icon">📞</div>
-          <div>
-            <h4>Voice — (555) 248-3711</h4>
-            <p>ReachAI-provided number · Active · 87 calls this month</p>
-          </div>
+      <h3 style="margin-bottom:18px">Channels</h3>
+      <div id="dash-channels-panel">
+        <div class="panel" style="margin-bottom:12px">
+          <h4 style="margin-bottom:6px">Web chat</h4>
+          <p id="dash-chat-status" style="color:var(--text-muted);font-size:14px;margin:0">Sign in to see embed status for this workspace.</p>
         </div>
-        <div class="toggle-switch"></div>
-      </div>
-
-      <div class="channel-toggle on" onclick="this.classList.toggle('on')">
-        <div class="channel-toggle-info">
-          <div class="channel-toggle-icon">💬</div>
-          <div>
-            <h4>Web chat — embedded</h4>
-            <p>Widget live on acmesalon.com · 312 conversations this month</p>
-          </div>
+        <div class="panel">
+          <h4 style="margin-bottom:6px">Voice <span class="chan-state">Coming soon</span></h4>
+          <p style="color:var(--text-muted);font-size:14px;margin:0">Phone answering is in testing and is not available on new accounts yet.</p>
         </div>
-        <div class="toggle-switch"></div>
       </div>
-
     </div>
 
     <div id="calendar" class="tab-panel">
@@ -352,6 +355,8 @@ const API_BASE = 'https://reachai-api.onrender.com';
 const WIZARD_KEY = 'reachai_wizard_state';
 
 let _currentSlug = null;
+let _workspace = null;
+let _analytics = null;
 
 function showTab(tabId, evt) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
@@ -376,6 +381,7 @@ function showTab(tabId, evt) {
   else if (tabId === 'reports') loadReports(slug);
   else if (tabId === 'assistant') loadKnowledgeDocs(slug);
   else if (tabId === 'services') loadServices(slug);
+  else if (tabId === 'channels') renderChannelsTab();
 }
 
 function getSession() {
@@ -387,10 +393,6 @@ function getSession() {
 function signOut() {
   try { localStorage.removeItem(WIZARD_KEY); } catch (e) {}
   return true; // allow the link to continue navigating to index.html
-}
-
-function billingSoon() {
-  alert('Billing management is coming soon. To change your plan, email hello@reachaiapp.com.');
 }
 
 class AuthError extends Error {}
@@ -1088,6 +1090,7 @@ async function loadDashboard() {
   // Load workspace
   try {
     const ws = await dashApi(`/v1/workspaces/${slug}`);
+    _workspace = ws;
     document.getElementById('dash-workspace-label').textContent = ws.name;
     document.getElementById('dash-welcome').textContent = `Welcome, ${ws.name}`;
     document.getElementById('dash-embed-code').textContent = ws.embed_code;
@@ -1095,52 +1098,17 @@ async function loadDashboard() {
     const trialEl = document.getElementById('dash-trial-metric');
     const trialSub = document.getElementById('dash-trial-sub');
     if (trialEl) {
-      // 'active' means a paid plan, not a running trial — the old label
-      // conflated the two. trial_days_left is null unless a trial is running.
-      const left = ws.trial_days_left;
-      if (ws.trial_status === 'active') {
-        trialEl.textContent = 'Plan active';
-        if (trialSub) trialSub.textContent = 'Thanks for subscribing';
-      } else if (ws.trial_status === 'trial' && left === 0) {
-        trialEl.textContent = 'Trial ended';
-        if (trialSub) trialSub.textContent = 'Start a plan to switch your assistant back on';
-      } else if (ws.trial_status === 'trial' && left != null) {
-        trialEl.textContent = left === 1 ? '1 day left' : `${left} days left`;
-        if (trialSub) {
-          trialSub.textContent = left <= 3
-            ? 'Trial ending soon — no card on file'
-            : 'Free trial · no card needed';
-        }
-      } else if (ws.trial_status === 'past_due' || ws.trial_status === 'canceled') {
-        trialEl.textContent = ws.trial_status === 'past_due' ? 'Payment overdue' : 'Canceled';
-        if (trialSub) trialSub.textContent = 'Contact hello@reachaiapp.com';
-      } else {
-        trialEl.textContent = 'Not started';
-        if (trialSub) {
-          trialSub.textContent = ws.onboarding_step === 'complete'
-            ? 'Setup complete' : 'Finish setup to start your trial';
-        }
-      }
+      trialEl.textContent = 'Free early access';
+      if (trialSub) trialSub.textContent = 'No credit card required';
     }
 
-    // Sidebar tier block — mirrors the tile above, no invented quota.
     const tierLabel = document.getElementById('tier-label');
     const tierUsage = document.getElementById('tier-usage');
     if (tierLabel && tierUsage) {
-      if (ws.trial_status === 'active') {
-        tierLabel.textContent = ws.plan ? `${ws.plan} plan` : 'Active plan';
-        tierUsage.textContent = 'Subscription active';
-      } else if (ws.trial_status === 'trial' && left === 0) {
-        tierLabel.textContent = 'Trial ended';
-        tierUsage.textContent = 'Add a card to resume service';
-      } else if (ws.trial_status === 'trial' && left != null) {
-        tierLabel.textContent = 'Free trial';
-        tierUsage.textContent = left === 1 ? '1 day remaining' : `${left} days remaining`;
-      } else {
-        tierLabel.textContent = 'Free trial';
-        tierUsage.textContent = 'Starts when setup is complete';
-      }
+      tierLabel.textContent = 'Free early access';
+      tierUsage.textContent = 'No credit card required';
     }
+    renderChannelsTab();
 
     // Populate assistant form fields
     if (ws.assistant_name) { const el = document.getElementById('asst-name'); if (el) el.value = ws.assistant_name; }
@@ -1175,6 +1143,8 @@ async function loadDashboard() {
 
   if (analyticsResult.status === 'fulfilled') {
     const a = analyticsResult.value;
+    _analytics = a;
+    renderChannelsTab();
     document.getElementById('dash-bookings-today').textContent = a.bookings_today;
     document.getElementById('dash-bookings-month').textContent = `${a.bookings_this_month} this month`;
     document.getElementById('dash-conversations').textContent = a.conversations_total;
@@ -1212,8 +1182,49 @@ async function loadDashboard() {
   }
 }
 
+function renderChannelsTab() {
+  const statusEl = document.getElementById('dash-chat-status');
+  if (!statusEl) return;
+  if (!_currentSlug) {
+    statusEl.textContent = 'No workspace loaded. Finish setup to get an embed code.';
+    return;
+  }
+  const embed = (_workspace && _workspace.embed_code)
+    || `<script src="${API_BASE}/v1/widget/${_currentSlug}.js" async><\/script>`;
+  const site = _workspace && (_workspace.website_url || _workspace.website);
+  const conv = _analytics && typeof _analytics.conversations_total === 'number'
+    ? `${_analytics.conversations_total} conversation${_analytics.conversations_total === 1 ? '' : 's'} logged`
+    : 'Conversation counts appear after visitors use the widget';
+  statusEl.innerHTML = '';
+  const p1 = document.createElement('p');
+  p1.style.cssText = 'color:var(--text-muted);font-size:14px;margin:0 0 8px';
+  p1.textContent = site
+    ? `Embed code is ready for ${site}. Paste it on your site to go live.`
+    : 'Embed code is ready. Paste it on your site to go live.';
+  const p2 = document.createElement('p');
+  p2.style.cssText = 'color:var(--text-muted);font-size:13px;margin:0 0 10px';
+  p2.textContent = conv;
+  const code = document.createElement('code');
+  code.style.cssText = 'display:block;background:var(--paper-2);padding:10px 12px;border-radius:6px;font-size:12px;overflow-x:auto';
+  code.textContent = embed;
+  const link = document.createElement('a');
+  link.href = '#';
+  link.className = 'btn btn-ghost btn-sm';
+  link.style.marginTop = '12px';
+  link.textContent = 'Open embed tab';
+  link.addEventListener('click', function (e) {
+    e.preventDefault();
+    showTab('embed');
+  });
+  statusEl.appendChild(p1);
+  statusEl.appendChild(p2);
+  statusEl.appendChild(code);
+  statusEl.appendChild(link);
+}
+
 document.addEventListener('DOMContentLoaded', loadDashboard);
 </script>
+<script src="assets/site.js"></script>
 
 </body>
 </html>

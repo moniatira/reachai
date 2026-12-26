@@ -1,5 +1,5 @@
 {
-  "name": "@bookring/athena-appointments",
+  "name": "@reachai/athena-appointments",
   "version": "0.1.0",
   "private": true,
   "description": "Athenahealth classic API — OAuth + Appointments (sandbox/production)",

@@ -5,7 +5,7 @@
   var KEY = 'cp_business_v1';
   var SESSION_KEY = 'cp_portal_session';
   var DEFAULTS = {
-    businessName: 'BookRing Demo',
+    businessName: 'ReachAI Demo',
     tagline: 'Book online in seconds',
     portalPassword: 'demo',
     servicesText: 'Standard appointment\nExtended session\nConsultation',

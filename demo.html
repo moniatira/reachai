@@ -3,10 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Live demos · ReachAI</title>
+<title>Live demo · ReachAI</title>
+<meta name="description" content="Try the live ReachAI salon widget. Book a test appointment in web chat, then get started free during early access.">
+<link rel="canonical" href="https://reachaiapp.com/demo.html">
+<meta property="og:title" content="Live demo · ReachAI">
+<meta property="og:description" content="Try the live ReachAI salon widget. Book a test appointment in web chat, then get started free during early access.">
+<meta property="og:url" content="https://reachaiapp.com/demo.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Live demo · ReachAI">
+<meta name="twitter:description" content="Try the live ReachAI salon widget. Book a test appointment in web chat, then get started free during early access.">
 <link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23175A74'/%3E%3Cstop offset='0.5' stop-color='%232C7E9B'/%3E%3Cstop offset='1' stop-color='%235CA8C0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M27 19a2 2 0 0 1-2 2H12l-5 5V9a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z' fill='white'/%3E%3Ccircle cx='12.5' cy='14' r='1.5' fill='%23175A74'/%3E%3Ccircle cx='17' cy='14' r='1.5' fill='%23175A74'/%3E%3Ccircle cx='21.5' cy='14' r='1.5' fill='%23175A74'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-  /* ── demo tabs ── */
   .demo-tabs{display:flex;gap:6px;justify-content:center;margin-bottom:32px;flex-wrap:wrap}
   .demo-tab{padding:10px 20px;font-size:14px;border:1px solid var(--line);border-radius:30px;cursor:pointer;background:#fff;transition:.15s;display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--text-muted)}
   .demo-tab:hover{border-color:var(--indigo);color:var(--ink)}
@@ -14,29 +25,23 @@
   .demo-pane{display:none;max-width:760px;margin:0 auto}
   .demo-pane.active{display:block}
 
-  /* ── channel demos ── */
   .phone-frame{background:var(--ink);border-radius:20px;padding:24px;color:#fff;max-width:380px;margin:0 auto}
   .phone-header{text-align:center;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:18px}
   .phone-status{font-size:11px;color:#9FE1CB;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
   .phone-num{font-size:20px;font-family:'SF Mono',Menlo,monospace;font-weight:600}
   .voice-msg{padding:10px 0;display:flex;gap:10px;font-size:14px;line-height:1.5}
   .voice-msg-label{font-size:11px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.05em;flex-shrink:0;width:54px;padding-top:2px;font-weight:600}
-  .voice-msg.bot .voice-msg-label{color:#BBB6F0}
-  .chat-frame{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;max-width:420px;margin:0 auto}
-  .chat-header{background:var(--indigo);color:#fff;padding:16px 20px;display:flex;align-items:center;gap:12px}
-  .chat-avatar{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px}
-  .chat-body{padding:18px;background:var(--paper);min-height:340px}
-  .chat-bubble{padding:10px 14px;border-radius:14px;font-size:14px;margin-bottom:10px;max-width:80%;line-height:1.5}
-  .chat-bubble.user{background:var(--indigo);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
-  .chat-bubble.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
-  .chat-input{padding:12px;border-top:1px solid var(--line);background:#fff;display:flex;gap:8px}
-  .chat-input input{flex:1;padding:10px 14px;border-radius:20px;border:1px solid var(--line);font-size:14px;font-family:inherit}
+  .voice-msg.bot .voice-msg-label{color:#9FC4D2}
 
-  /* ── mock setup wizard ── */
+  .live-demo-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;text-align:center;box-shadow:var(--shadow-md)}
+  .live-demo-card h3{font-size:22px;margin-bottom:10px}
+  .live-demo-card p{color:var(--text-muted);font-size:15px;line-height:1.6;margin-bottom:20px}
+  .live-demo-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
   .mock-wizard{max-width:600px;margin:0 auto}
-  .mock-badge{display:inline-flex;align-items:center;gap:6px;background:#EEF2FF;color:var(--indigo);font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px;margin-bottom:20px;letter-spacing:.02em}
+  .mock-badge{display:inline-flex;align-items:center;gap:6px;background:var(--indigo-50);color:var(--indigo);font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px;margin-bottom:20px;letter-spacing:.02em}
   .mock-rail{margin-bottom:28px}
-  .mock-rail ol{display:flex;gap:0;list-style:none;padding:0;margin:0;justify-content:center}
+  .mock-rail ol{display:flex;gap:0;list-style:none;padding:0;margin:0;justify-content:center;flex-wrap:wrap}
   .mock-rail li{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);font-weight:500}
   .mock-rail li:not(:last-child)::after{content:'';display:block;width:28px;height:1px;background:var(--line);margin:0 6px}
   .mock-rail li .mstep-num{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#fff}
@@ -66,14 +71,14 @@
   .mock-cal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
   .mock-cal-card{border:1.5px solid var(--line);border-radius:10px;padding:14px;text-align:center;cursor:pointer;transition:.15s;background:#fff}
   .mock-cal-card:hover{border-color:var(--indigo)}
-  .mock-cal-card.picked{border-color:var(--indigo);background:#EEF2FF}
+  .mock-cal-card.picked{border-color:var(--indigo);background:var(--indigo-50)}
   .mock-cal-logo{font-size:22px;margin-bottom:6px}
   .mock-cal-name{font-size:13px;font-weight:600}
   .mock-cal-desc{font-size:11px;color:var(--text-muted);margin-top:4px;line-height:1.4}
   .mock-connected{display:flex;align-items:flex-start;gap:12px;padding:14px;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:10px}
   .mock-check{width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
   .mock-assistant-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-  @media(max-width:560px){.mock-assistant-grid{grid-template-columns:1fr}.mock-cal-grid{grid-template-columns:1fr}}
+  @media(max-width:560px){.mock-assistant-grid{grid-template-columns:1fr}.mock-cal-grid{grid-template-columns:1fr}.mock-panel{padding:22px 18px}}
   .mock-preview-pane .preview-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text-muted);margin-bottom:10px}
   .mock-chat-widget{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.08)}
   .mock-chat-head{padding:12px 16px;display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:600}
@@ -85,11 +90,10 @@
   .mock-embed-card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
   .mock-embed-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:10px}
   pre.mock-code{background:#1E1E2E;color:#CDD6F4;padding:14px 16px;border-radius:8px;font-size:12px;overflow-x:auto;margin:0}
-  .mock-trial{background:#EEF2FF;border-radius:10px;padding:16px;font-size:13px;margin-top:16px}
+  .mock-trial{background:var(--indigo-50);border-radius:10px;padding:16px;font-size:13px;margin-top:16px}
   .mock-confetti{text-align:center;font-size:36px;margin-bottom:8px}
   .spinner{width:20px;height:20px;border:2px solid var(--line);border-top-color:var(--indigo);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
   @keyframes spin{to{transform:rotate(360deg)}}
-  /* ── dashboard preview ── */
   #demo-dashboard{max-width:860px}
   .dash-preview{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-lg)}
   .dash-preview-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:var(--paper-2);border-bottom:1px solid var(--line)}
@@ -97,25 +101,29 @@
   .dash-preview-url{margin-left:12px;font-size:12px;color:var(--text-muted);background:#fff;border:1px solid var(--line);border-radius:20px;padding:3px 14px}
   .dash-preview-body{padding:24px}
   .dash-preview-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-  .dash-live{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--teal);background:var(--teal-50);padding:6px 13px;border-radius:20px}
-  .dash-live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(14,146,104,.15);animation:pulse 1.6s ease-in-out infinite}
   .dash-link{font-size:13px;color:var(--indigo);font-weight:600}
   @media(max-width:640px){.dash-preview-body{padding:16px}}
 </style>
 </head>
-<body>
+<body data-page="demo">
 
 <header>
   <div class="container">
     <div class="nav">
       <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="#fff"/><circle cx="8.5" cy="10" r="1.15" fill="#175A74"/><circle cx="12" cy="10" r="1.15" fill="#175A74"/><circle cx="15.5" cy="10" r="1.15" fill="#175A74"/></svg></span>ReachAI</a>
-      <nav class="main-nav">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="site-nav">
         <a href="index.html">Product</a>
         <a href="integrations.html">Integrations</a>
-        <a href="pricing.html">Pricing</a>        <a href="demo.html" class="active">Demo</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="demo.html" class="active">Demo</a>
+        <a href="provider.html" class="nav-signin-mobile">Sign in</a>
       </nav>
-      <div style="display:flex;gap:8px">
-        <a href="get-started.html" class="btn btn-primary btn-sm">Start free →</a>
+      <div class="nav-actions">
+        <a href="provider.html" class="btn btn-ghost btn-sm">Sign in</a>
+        <a href="get-started.html" class="btn btn-primary btn-sm">Get started free</a>
       </div>
     </div>
   </div>
@@ -124,23 +132,34 @@
 <section class="section">
   <div class="container">
     <div class="section-center" style="max-width:640px;margin:0 auto 32px">
-      <div class="section-eyebrow">Live demos</div>
-      <h2>See exactly how ReachAI works.</h2>
-      <p class="section-intro" style="margin:0 auto">Try the 5-minute setup, then watch your AI handle bookings across every channel.</p>
+      <div class="section-eyebrow">Live demo</div>
+      <h2>Book a test appointment.</h2>
+      <p class="section-intro" style="margin:0 auto">This is the real ReachAI web chat for a demo salon. Open the widget, ask for a time, and see how booking works. Voice is a coming-soon preview.</p>
     </div>
 
-    <div class="demo-tabs">
-      <div class="demo-tab active" onclick="showDemo('setup', event)">🚀 Setup walkthrough</div>
-      <div class="demo-tab" onclick="showDemo('voice', event)">📞 Voice call · preview</div>
-      <div class="demo-tab" onclick="showDemo('chat', event)">💬 Web chat</div>
-      <div class="demo-tab" onclick="showDemo('dashboard', event)">📊 Owner dashboard</div>
+    <div class="demo-tabs" role="tablist" aria-label="Demo views">
+      <button type="button" class="demo-tab active" onclick="showDemo('chat', event)">Web chat · live</button>
+      <button type="button" class="demo-tab" onclick="showDemo('setup', event)">Setup walkthrough</button>
+      <button type="button" class="demo-tab" onclick="showDemo('voice', event)">Voice · coming soon</button>
+      <button type="button" class="demo-tab" onclick="showDemo('dashboard', event)">Owner dashboard</button>
     </div>
 
-    <!-- ── SETUP WALKTHROUGH ── -->
-    <div class="demo-pane active" id="demo-setup">
+    <div class="demo-pane active" id="demo-chat">
+      <div class="live-demo-card">
+        <span class="free-pill">Live widget</span>
+        <h3 style="margin-top:16px">Try booking with the demo salon</h3>
+        <p>Use the chat in the corner of this page. Ask for a haircut or another service, pick a time, and complete a test booking. This is the same widget customers would use on a real site.</p>
+        <div class="live-demo-actions">
+          <button type="button" class="btn btn-primary btn-lg" data-open-widget>Open live chat</button>
+          <a href="get-started.html" class="btn btn-ghost btn-lg">Get started free</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-pane" id="demo-setup">
       <div class="mock-wizard">
         <div style="text-align:center;margin-bottom:20px">
-          <span class="mock-badge">✦ Demo mode — no account or credit card needed</span>
+          <span class="mock-badge">Demo mode — no account or credit card needed</span>
         </div>
 
         <nav class="mock-rail">
@@ -153,10 +172,9 @@
           </ol>
         </nav>
 
-        <!-- STEP 1 -->
         <div class="mock-panel" id="mstep-1">
           <h2>Let's get your AI front desk live.</h2>
-          <p class="muted">Takes about 5 minutes. No credit card, no sales call. 14 days free.</p>
+          <p class="muted">Takes about 5 minutes. No credit card, no sales call. Free during early access.</p>
           <div class="mfield">
             <label>Your email</label>
             <input class="minput" id="demo-email" type="email" value="owner@acmesalon.com" placeholder="you@example.com">
@@ -175,7 +193,6 @@
           </div>
         </div>
 
-        <!-- STEP 2 -->
         <div class="mock-panel" id="mstep-2" hidden>
           <h2>Tell us about your business.</h2>
           <p class="muted">Your AI will learn from your website automatically — no questionnaires.</p>
@@ -192,6 +209,8 @@
               <option>Therapy / Counseling</option>
               <option>Legal</option>
               <option>Healthcare</option>
+              <option>Tutoring / Education</option>
+              <option>Home services</option>
               <option>Other</option>
             </select>
           </div>
@@ -227,7 +246,6 @@
           </div>
         </div>
 
-        <!-- STEP 3 -->
         <div class="mock-panel" id="mstep-3" hidden>
           <h2>Connect your calendar.</h2>
           <p class="muted">Your AI will book appointments straight into the calendar you already use.</p>
@@ -266,7 +284,6 @@
           </div>
         </div>
 
-        <!-- STEP 4 -->
         <div class="mock-panel" id="mstep-4" hidden>
           <h2>Customize your assistant.</h2>
           <p class="muted">Your AI's personality and look. You can change all of this later.</p>
@@ -318,35 +335,33 @@
           </div>
         </div>
 
-        <!-- STEP 5 -->
         <div class="mock-panel" id="mstep-5" hidden>
           <div class="mock-confetti">🎉</div>
           <h2 style="text-align:center">You're all set.</h2>
-          <p class="muted" style="text-align:center">Add this one line to your website and ReachAI is live.</p>
+          <p class="muted" style="text-align:center">After you finish real setup, you get a unique install line for your workspace. This demo uses the public salon widget:</p>
           <div class="mock-embed-card">
-            <div class="mock-embed-label">Your install code</div>
-            <pre class="mock-code"><code>&lt;script src="https://reachai-api.onrender.com/v1/widget/acme-salon.js" async&gt;&lt;/script&gt;</code></pre>
+            <div class="mock-embed-label">Demo install code</div>
+            <pre class="mock-code"><code>&lt;script src="https://reachai-api.onrender.com/v1/widget/demo-salon.js" async&gt;&lt;/script&gt;</code></pre>
           </div>
           <div class="mock-trial">
-            <strong>Your 14-day free trial starts now.</strong>
-            <p style="color:var(--text-muted);font-size:13px;margin:4px 0 0">No charge for 14 days. We'll send a reminder 3 days before it ends. Cancel anytime.</p>
+            <strong>ReachAI is free during early access.</strong>
+            <p style="color:var(--text-muted);font-size:13px;margin:4px 0 0">No credit card and no trial limit. Early users will get advance notice before paid plans are introduced.</p>
           </div>
           <div class="mock-actions" style="margin-top:22px;justify-content:center">
-            <a href="get-started.html" class="mbtn-primary" style="text-decoration:none">Start your real setup →</a>
+            <a href="get-started.html" class="mbtn-primary" style="text-decoration:none">Get started free →</a>
             <button class="mbtn-ghost" onclick="mockReset()">Restart demo</button>
           </div>
         </div>
 
-      </div><!-- /.mock-wizard -->
-    </div><!-- /#demo-setup -->
+      </div>
+    </div>
 
-    <!-- ── VOICE CALL ── -->
     <div class="demo-pane" id="demo-voice">
       <p style="text-align:center;font-size:13px;color:var(--text-muted);margin-bottom:16px"><span style="font-weight:600;color:var(--indigo-dark);background:var(--indigo-50);border:1px solid var(--indigo-100);border-radius:20px;padding:2px 9px;letter-spacing:.02em">Coming soon</span> &nbsp;A preview of voice — web chat is live today.</p>
       <div class="phone-frame">
         <div class="phone-header">
-          <div class="phone-status">● Call in progress · 00:42</div>
-          <div class="phone-num">(555) 248-3711</div>
+          <div class="phone-status">● Sample conversation · preview only</div>
+          <div class="phone-num">Voice preview</div>
         </div>
         <div class="voice-msg bot"><div class="voice-msg-label">Sarah</div><div>Hi, thanks for calling Acme Salon — this is Sarah. How can I help you today?</div></div>
         <div class="voice-msg"><div class="voice-msg-label">Caller</div><div>I'd like to book a haircut sometime this week.</div></div>
@@ -356,111 +371,64 @@
         <div class="voice-msg"><div class="voice-msg-label">Caller</div><div>Sarah Mitchell, 512-555-0123.</div></div>
         <div class="voice-msg bot"><div class="voice-msg-label">Sarah</div><div>You're all set, Sarah. See you Thursday at 3 — sending the confirmation now.</div></div>
         <div style="margin-top:16px;padding:12px;background:rgba(15,110,86,.2);border-radius:8px;text-align:center;font-size:13px;color:#9FE1CB">
-          ✓ Appointment created on Google Calendar · Confirmation sent
+          Preview only — phone answering is not live on new accounts yet
         </div>
       </div>
     </div>
 
-    <!-- ── WEB CHAT ── -->
-    <div class="demo-pane" id="demo-chat">
-      <div class="chat-frame">
-        <div class="chat-header">
-          <div class="chat-avatar">S</div>
-          <div>
-            <div style="font-weight:600;font-size:14px">Sarah · Acme Salon</div>
-            <div style="font-size:12px;opacity:.8">Online · usually replies instantly</div>
-          </div>
-        </div>
-        <div class="chat-body">
-          <div class="chat-bubble bot">Hi! 👋 I'm Sarah, the assistant for Acme Salon. What can I help you book today?</div>
-          <div class="chat-bubble user">Can I get a manicure tomorrow?</div>
-          <div class="chat-bubble bot">Let me check tomorrow's openings... I have 10am, 1pm, and 4pm available with Jen. Any preference?</div>
-          <div class="chat-bubble user">1pm works</div>
-          <div class="chat-bubble bot">Perfect. I'll book the 1pm gel manicure with Jen. Can I get your name and email for the confirmation?</div>
-          <div class="chat-bubble user">Priya Patel, priya@email.com</div>
-          <div class="chat-bubble bot">✓ Booked, Priya! You'll get a confirmation email in a sec. See you tomorrow at 1pm.</div>
-        </div>
-        <div class="chat-input"><input placeholder="Type a message..." disabled></div>
-      </div>
-    </div>
-
-    <!-- ── OWNER DASHBOARD ── -->
     <div class="demo-pane" id="demo-dashboard">
       <div class="dash-preview">
         <div class="dash-preview-bar">
           <span class="dash-dot" style="background:#FF5F57"></span>
           <span class="dash-dot" style="background:#FEBC2E"></span>
           <span class="dash-dot" style="background:#28C840"></span>
-          <span class="dash-preview-url">app.reachaiapp.com/dashboard</span>
+          <span class="dash-preview-url">reachaiapp.com/provider.html</span>
         </div>
         <div class="dash-preview-body">
           <div class="dash-preview-head">
             <div>
-              <h3 style="font-size:20px;margin-bottom:2px">Welcome back, Acme Salon</h3>
-              <p style="color:var(--text-muted);font-size:13px">Here's your workspace at a glance.</p>
+              <h3 style="font-size:20px;margin-bottom:2px">Your workspace</h3>
+              <p style="color:var(--text-muted);font-size:13px">After you sign in, this dashboard shows your real bookings and conversations.</p>
             </div>
-            <span class="dash-live">Assistant live</span>
+            <span class="free-pill">Free early access</span>
           </div>
 
           <div class="metric-grid" style="margin-bottom:20px">
             <div class="metric">
               <div class="metric-label">Bookings today</div>
-              <div class="metric-value">12</div>
-              <div class="metric-change">+38% vs last month</div>
+              <div class="metric-value">—</div>
+              <div class="metric-change">Shows up after the first booking</div>
             </div>
             <div class="metric">
               <div class="metric-label">Conversations</div>
-              <div class="metric-value">86</div>
-              <div class="metric-change">64 booked · 74% rate</div>
+              <div class="metric-value">—</div>
+              <div class="metric-change">Logged from your web chat</div>
             </div>
             <div class="metric">
               <div class="metric-label">Calendar</div>
-              <div class="metric-value" style="font-size:16px">Google ✓</div>
-              <div class="metric-change">Synced 2 min ago</div>
+              <div class="metric-value" style="font-size:16px">Not connected</div>
+              <div class="metric-change">Connect Google, Outlook, or Calendly</div>
             </div>
             <div class="metric">
-              <div class="metric-label">Plan</div>
-              <div class="metric-value" style="font-size:16px">Pro</div>
-              <div class="metric-change">142 / 500 bookings used</div>
+              <div class="metric-label">Access</div>
+              <div class="metric-value" style="font-size:16px">Free</div>
+              <div class="metric-change">Early access · no card</div>
             </div>
           </div>
 
           <div class="panel" style="margin-bottom:0">
             <div class="panel-header">
               <h3>Recent appointments</h3>
-              <a href="provider.html" class="dash-link">Open full dashboard →</a>
+              <a href="provider.html" class="dash-link">Open dashboard →</a>
             </div>
-            <div class="appt-row">
-              <div class="appt-channel">📞</div>
-              <div class="appt-info"><h4>Sarah Mitchell</h4><p>Haircut · 45 min · with Marco</p></div>
-              <div class="appt-time">Thu · 2:00 PM</div>
-              <div class="appt-status">Confirmed</div>
-            </div>
-            <div class="appt-row">
-              <div class="appt-channel">💬</div>
-              <div class="appt-info"><h4>Priya Patel</h4><p>Gel manicure · 60 min · with Jen</p></div>
-              <div class="appt-time">Fri · 1:00 PM</div>
-              <div class="appt-status">Confirmed</div>
-            </div>
-            <div class="appt-row">
-              <div class="appt-channel">📞</div>
-              <div class="appt-info"><h4>James Cole</h4><p>Full grooming · 90 min · with Marco</p></div>
-              <div class="appt-time">Fri · 11:00 AM</div>
-              <div class="appt-status">Confirmed</div>
-            </div>
-            <div class="appt-row">
-              <div class="appt-channel">💬</div>
-              <div class="appt-info"><h4>Dana Lee</h4><p>Beard trim · 30 min · with Marco</p></div>
-              <div class="appt-time">Sat · 10:30 AM</div>
-              <div class="appt-status">Confirmed</div>
-            </div>
+            <p style="color:var(--text-muted);font-size:14px;padding:8px 0 4px">No appointments yet. Your assistant will book them here.</p>
           </div>
         </div>
       </div>
     </div>
 
     <div style="text-align:center;margin-top:48px">
-      <a href="get-started.html" class="btn btn-primary btn-lg">Set up your own assistant →</a>
+      <a href="get-started.html" class="btn btn-primary btn-lg">Get started free →</a>
     </div>
   </div>
 </section>
@@ -470,11 +438,11 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="#fff"/><circle cx="8.5" cy="10" r="1.15" fill="#175A74"/><circle cx="12" cy="10" r="1.15" fill="#175A74"/><circle cx="15.5" cy="10" r="1.15" fill="#175A74"/></svg></span>ReachAI</a>
-        <p>The self-serve AI front desk for SMBs. Voice and chat — one assistant, one calendar.</p>
+        <p>24/7 AI web chat that books appointments into Google Calendar, Outlook, or Calendly. Voice is coming soon.</p>
       </div>
       <div class="footer-col">
         <h4>Product</h4>
-        <a href="demo.html">Live demos</a>
+        <a href="demo.html">Live demo</a>
         <a href="provider.html">Provider portal</a>
         <a href="integrations.html">Integrations</a>
         <a href="pricing.html">Pricing</a>
@@ -483,6 +451,7 @@
         <h4>Company</h4>
         <a href="get-started.html">Get started</a>
         <a href="index.html">Home</a>
+        <a href="mailto:hello@reachaiapp.com">Contact</a>
       </div>
       <div class="footer-col">
         <h4>Legal</h4>
@@ -493,21 +462,23 @@
     </div>
     <div class="footer-bottom">
       <span>© ReachAI 2026</span>
-      <span>GDPR compliant · End-to-end encrypted</span>
+      <span>GDPR compliant · TLS in transit · AES-256 at rest</span>
     </div>
   </div>
 </footer>
 
 <script>
-/* ── Tab switcher ── */
 function showDemo(id, evt) {
   document.querySelectorAll('.demo-pane').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
   document.getElementById('demo-' + id).classList.add('active');
-  if (evt && evt.target) evt.target.classList.add('active');
+  var tab = evt && (evt.currentTarget || evt.target);
+  if (tab && tab.classList) tab.classList.add('active');
+  if (id === 'chat' && window.ReachAISite && window.innerWidth > 640) {
+    window.ReachAISite.waitForWidget(window.ReachAISite.openWidget);
+  }
 }
 
-/* ── Mock wizard state ── */
 let mockCurrentStep = 1;
 let mockCalPicked = null;
 
@@ -544,7 +515,6 @@ function mockReset() {
   mockGoTo(1);
 }
 
-/* ── Step 1: send link ── */
 function mockStep1() {
   const email = document.getElementById('demo-email').value || 'owner@acmesalon.com';
   document.getElementById('demo-sent-email').textContent = email;
@@ -553,7 +523,6 @@ function mockStep1() {
   setTimeout(() => mockGoTo(2), 1800);
 }
 
-/* ── Step 2: website extraction ── */
 function mockStep2() {
   const btn = document.getElementById('demo-s2-btn');
   btn.disabled = true;
@@ -570,7 +539,6 @@ function mockStep2() {
   }, 2000);
 }
 
-/* ── Step 3: calendar ── */
 function mockConnectCal(provider) {
   if (mockCalPicked === provider) return;
   mockCalPicked = provider;
@@ -597,7 +565,6 @@ function mockChangeCal() {
   document.querySelectorAll('.mock-cal-card').forEach(c => c.classList.remove('picked'));
 }
 
-/* ── Step 4: live preview ── */
 function mockUpdatePreview() {
   const name = document.getElementById('demo-asst-name').value || 'Sarah';
   const greeting = document.getElementById('demo-greeting').value || `Hi! I'm ${name}. How can I help you today?`;
@@ -608,6 +575,7 @@ function mockUpdatePreview() {
   document.getElementById('demo-preview-user-msg').style.background = color;
 }
 </script>
-
+<script src="assets/site.js"></script>
+<script src="https://reachai-api.onrender.com/v1/widget/demo-salon.js" async></script>
 </body>
 </html>

@@ -4,19 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Pricing · ReachAI</title>
+<meta name="description" content="ReachAI is free during early access. 24/7 AI web chat, calendar sync, and setup are included. No credit card required.">
+<link rel="canonical" href="https://reachaiapp.com/pricing.html">
+<meta property="og:title" content="Pricing · ReachAI">
+<meta property="og:description" content="ReachAI is free during early access. 24/7 AI web chat, calendar sync, and setup are included. No credit card required.">
+<meta property="og:url" content="https://reachaiapp.com/pricing.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Pricing · ReachAI">
+<meta name="twitter:description" content="ReachAI is free during early access. 24/7 AI web chat, calendar sync, and setup are included. No credit card required.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23175A74'/%3E%3Cstop offset='0.5' stop-color='%232C7E9B'/%3E%3Cstop offset='1' stop-color='%235CA8C0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M27 19a2 2 0 0 1-2 2H12l-5 5V9a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z' fill='white'/%3E%3Ccircle cx='12.5' cy='14' r='1.5' fill='%23175A74'/%3E%3Ccircle cx='17' cy='14' r='1.5' fill='%23175A74'/%3E%3Ccircle cx='21.5' cy='14' r='1.5' fill='%23175A74'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-  /* ── pricing page refinements ── */
-  .plan-features li::before{content:'';display:none}
-  .plan-features li{gap:10px}
-  .plan-features li .fi{flex-shrink:0;color:var(--teal)}
-  .plan-price .num{font-size:44px;font-weight:700;letter-spacing:-.03em}
-  .roi-table{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 24px}
-  .roi-row{padding:15px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:14px;align-items:center}
-  .roi-row:last-child{border-bottom:none}
-  .roi-row.highlight{color:var(--teal);font-weight:600}
   .faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;cursor:pointer;transition:border-color .2s}
   .faq-item:hover{border-color:var(--indigo)}
   .faq-item h3{font-size:15px;margin-bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -24,32 +27,37 @@
   .faq-item p{color:var(--text-muted);font-size:14px;margin-top:12px;line-height:1.65;display:none}
   .faq-item.open h3::after{content:'−'}
   .faq-item.open p{display:block}
-  /* ── beta offer ── */
-  .beta-strip{background:var(--accent-50);border:1px solid #F6CBAE;border-radius:14px;padding:16px 22px;max-width:760px;margin:0 auto 36px;text-align:center}
-  .beta-strip strong{color:var(--accent-dark)}
-  .beta-strip p{font-size:13px;color:var(--text-muted);margin-top:4px}
-  .plan-price .was{font-size:20px;font-weight:600;color:var(--text-faint);text-decoration:line-through;text-decoration-thickness:1.5px;margin-right:8px;letter-spacing:-.02em}
-  .plan-save{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--accent-dark);background:var(--accent-50);border:1px solid #F6CBAE;border-radius:20px;padding:3px 10px}
+  .free-card{background:#fff;border:2px solid var(--indigo);border-radius:var(--r-lg);padding:36px;max-width:640px;margin:0 auto;box-shadow:var(--shadow-md);text-align:center}
+  .free-card .plan-price{justify-content:center;margin:12px 0 8px}
+  .include-list{list-style:none;margin:24px 0;text-align:left}
+  .include-list li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;display:flex;gap:10px}
+  .include-list li:last-child{border-bottom:none}
+  .include-list li::before{content:"✓";color:var(--teal);font-weight:700}
 </style>
 </head>
 <body>
 
 <div class="banner">
-  Beta pricing — <strong>50% off your first 12 months</strong> · <a href="get-started.html">Claim it →</a>
+  Free during early access — <strong>no credit card, no trial limit</strong> · <a href="get-started.html">Get started free →</a>
 </div>
 
 <header>
   <div class="container">
     <div class="nav">
       <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="#fff"/><circle cx="8.5" cy="10" r="1.15" fill="#175A74"/><circle cx="12" cy="10" r="1.15" fill="#175A74"/><circle cx="15.5" cy="10" r="1.15" fill="#175A74"/></svg></span>ReachAI</a>
-      <nav class="main-nav">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="site-nav">
         <a href="index.html">Product</a>
         <a href="integrations.html">Integrations</a>
-        <a href="pricing.html" class="active">Pricing</a>        <a href="demo.html">Demo</a>
+        <a href="pricing.html" class="active">Pricing</a>
+        <a href="demo.html">Demo</a>
+        <a href="provider.html" class="nav-signin-mobile">Sign in</a>
       </nav>
-      <div style="display:flex;gap:8px">
+      <div class="nav-actions">
         <a href="provider.html" class="btn btn-ghost btn-sm">Sign in</a>
-        <a href="get-started.html" class="btn btn-primary btn-sm">Start free →</a>
+        <a href="get-started.html" class="btn btn-primary btn-sm">Get started free</a>
       </div>
     </div>
   </div>
@@ -57,126 +65,26 @@
 
 <section class="section">
   <div class="container">
-    <div class="section-center" style="max-width:680px;margin:0 auto">
+    <div class="section-center" style="max-width:680px;margin:0 auto 36px">
       <div class="section-eyebrow">Pricing</div>
-      <h2>Simple pricing.<br>Pays for itself in one missed call.</h2>
-      <p class="section-intro" style="margin:0 auto">Every plan includes web chat and your own custom-branded widget. Voice is coming soon on Pro & Scale. Choose by booking volume.</p>
+      <h2>Free during early access.</h2>
+      <p class="section-intro" style="margin:0 auto">ReachAI is free right now so small businesses can use it, book real appointments, and share feedback. No credit card. No trial clock.</p>
     </div>
 
-    <!-- BETA OFFER: the end date lives only here — update this one place. -->
-    <div class="beta-strip">
-      <strong>Beta tester pricing: 50% off for 12 months.</strong>
-      <p>Try everything free for 14 days with <strong>no credit card</strong>. If you subscribe before <strong>31 December 2026</strong>, you pay half price for your first 12 months. We only ask for payment when the trial ends, and full price starts from month 13.</p>
-    </div>
-
-    <div class="pricing-grid">
-      <div class="plan">
-        <div class="plan-name">Starter</div>
-        <div class="plan-price"><span class="was">$129</span><span class="num">$64.50</span><span class="period">/mo</span></div>
-        <div class="plan-save">50% off for 12 months</div>
-        <div class="plan-desc">For solo operators and small teams testing the waters.</div>
-        <ul class="plan-features">
-          <li>Up to 100 bookings/month</li>
-          <li>Web chat channel only</li>
-          <li>1 calendar integration</li>
-          <li>Custom-branded chat widget</li>
-          <li>Business hours only</li>
-          <li>Email support</li>
-        </ul>
-        <a href="get-started.html?plan=starter" class="btn btn-ghost">Start free trial</a>
-      </div>
-
-      <div class="plan featured">
-        <div class="plan-badge">Most popular</div>
-        <div class="plan-name">Pro</div>
-        <div class="plan-price"><span class="was">$249</span><span class="num">$124.50</span><span class="period">/mo</span></div>
-        <div class="plan-save">50% off for 12 months</div>
-        <div class="plan-desc">For appointment-based SMBs running their business on ReachAI.</div>
-        <ul class="plan-features">
-          <li>Up to 500 bookings/month</li>
-          <li>Web chat + voice (coming soon)</li>
-          <li>All 3 calendar integrations</li>
-          <li>24/7 coverage</li>
-          <li>Custom voice & full branding</li>
-          <li>Knowledge base & FAQs</li>
-          <li>Up to 5 staff calendars</li>
-          <li>Priority support</li>
-        </ul>
-        <a href="get-started.html?plan=pro" class="btn btn-primary">Start free trial</a>
-      </div>
-
-      <div class="plan">
-        <div class="plan-name">Scale</div>
-        <div class="plan-price"><span class="was">$549</span><span class="num">$274.50</span><span class="period">/mo</span></div>
-        <div class="plan-save">50% off for 12 months</div>
-        <div class="plan-desc">For multi-location teams and agencies running ReachAI for clients.</div>
-        <ul class="plan-features">
-          <li>Up to 2,500 bookings/month</li>
-          <li>Everything in Pro</li>
-          <li>Unlimited staff calendars</li>
-          <li>Multi-location routing</li>
-          <li>Custom AI training</li>
-        </ul>
-        <a href="get-started.html?plan=scale" class="btn btn-ghost">Start free trial</a>
-      </div>
-    </div>
-
-    <div style="margin-top:48px;padding:28px;background:linear-gradient(135deg,var(--indigo-50) 0%,#EFF9F5 100%);border:1px solid var(--line);border-radius:16px;text-align:center;max-width:760px;margin-left:auto;margin-right:auto">
-      <h3 style="font-size:18px;margin-bottom:6px">Need more than 2,500 bookings/month?</h3>
-      <p style="color:var(--text-muted);font-size:14px;margin-bottom:14px">Enterprise pricing for multi-location chains, franchises, and platforms.</p>
-      <a href="mailto:hello@reachaiapp.com?subject=Enterprise%20inquiry" class="btn btn-primary btn-sm">Talk to sales →</a>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="background:var(--paper);padding-top:48px;padding-bottom:64px">
-  <div class="container" style="max-width:760px">
-    <div class="section-center" style="margin-bottom:32px">
-      <h2 style="font-size:30px;margin-bottom:12px">The math: it pays for itself</h2>
-      <p style="color:var(--text-muted);font-size:15px">Most ReachAI customers earn back their plan in the first week.</p>
-    </div>
-    <div class="roi-table">
-      <div class="roi-row"><span>Avg. SMB service price</span><span>$85</span></div>
-      <div class="roi-row"><span>ReachAI Pro plan (beta price)</span><span>$124.50/mo</span></div>
-      <div class="roi-row"><span>Bookings needed to break even</span><span>~2 per month</span></div>
-      <div class="roi-row"><span>Avg. after-hours calls SMBs miss</span><span>12–25 / month</span></div>
-      <div class="roi-row highlight"><span>Typical recovered revenue</span><span>$1,000–$2,100 / month</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <h2 style="margin-bottom:32px;text-align:center;font-size:30px">What's included in every plan</h2>
-    <div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 24px;max-width:760px;margin:0 auto">
-      <div style="padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:14px">
-        <span>Calendar systems supported</span>
-        <span style="font-weight:500">Google, Outlook, Calendly</span>
-      </div>
-      <div style="padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:14px">
-        <span>Channels</span>
-        <span style="font-weight:500">Web chat · voice on Pro &amp; up</span>
-      </div>
-      <div style="padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:14px">
-        <span>Chat widget</span>
-        <span style="font-weight:500">Custom-branded, one-line embed</span>
-      </div>
-      <div style="padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:14px">
-        <span>Setup time</span>
-        <span style="font-weight:500">5 minutes (self-serve wizard)</span>
-      </div>
-      <div style="padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:14px">
-        <span>Free trial</span>
-        <span style="font-weight:500">14 days, no credit card</span>
-      </div>
-      <div style="padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:14px">
-        <span>Security</span>
-        <span style="font-weight:500">End-to-end encrypted</span>
-      </div>
-      <div style="padding:14px 0;display:flex;justify-content:space-between;font-size:14px">
-        <span>Cancellation</span>
-        <span style="font-weight:500">Anytime · prorated refund</span>
-      </div>
+    <div class="free-card">
+      <span class="free-pill">Early access</span>
+      <div class="plan-name" style="margin-top:16px">ReachAI</div>
+      <div class="plan-price"><span class="num">$0</span><span class="period">/ while in early access</span></div>
+      <p class="plan-desc" style="min-height:0">Everything that is live today is included. Voice answering is still in testing and is not part of early access yet.</p>
+      <ul class="include-list">
+        <li>24/7 AI web chat that books appointments</li>
+        <li>Google Calendar, Outlook, or Calendly sync</li>
+        <li>Custom-branded chat widget and one-line embed</li>
+        <li>Unlimited setup — change greeting, services, and branding anytime</li>
+        <li>Dashboard for conversations and appointments</li>
+      </ul>
+      <a href="get-started.html" class="btn btn-primary btn-lg" style="width:100%;justify-content:center">Get started free</a>
+      <p style="color:var(--text-muted);font-size:13px;margin-top:14px">Early users will get plenty of advance notice before paid plans are introduced.</p>
     </div>
   </div>
 </section>
@@ -186,32 +94,24 @@
     <h2 style="margin-bottom:32px;text-align:center;font-size:30px">FAQ</h2>
     <div style="display:flex;flex-direction:column;gap:10px">
       <div class="faq-item" onclick="this.classList.toggle('open')">
-        <h3>What counts as a "booking"?</h3>
-        <p>A booking is any confirmed appointment created on your calendar. Reschedules and cancellations don't count against your quota. Conversations that don't result in a booking are unlimited.</p>
+        <h3>Is ReachAI really free?</h3>
+        <p>Yes. During early access there is no charge, no credit card, and no trial expiration. We want businesses using the product and telling us what to improve.</p>
       </div>
       <div class="faq-item" onclick="this.classList.toggle('open')">
-        <h3>Why is the chat widget custom-branded?</h3>
-        <p>Your customers see your brand, not ours. The widget pulls your colors and logo from your website automatically, and you can customize the greeting, the AI personality, even the chat bubble icon. It looks like part of your site — not a generic third-party chatbot.</p>
+        <h3>What is included?</h3>
+        <p>24/7 AI web chat booking, calendar sync with Google Calendar, Outlook, or Calendly, a branded widget, and the setup wizard. Voice is coming soon and is not available on new accounts yet.</p>
       </div>
       <div class="faq-item" onclick="this.classList.toggle('open')">
         <h3>Do I get a phone number?</h3>
-        <p>Yes. Every plan includes a US phone number at no extra cost. You can also forward your existing business line to it.</p>
+        <p>Not yet. Voice and phone answering are still in testing. New accounts get web chat today.</p>
       </div>
       <div class="faq-item" onclick="this.classList.toggle('open')">
-        <h3>How does the 14-day trial work?</h3>
-        <p>No credit card, and nothing to cancel. Sign up, connect your calendar, and your assistant starts answering — the 14 days begin once setup is complete, so time spent getting ready doesn't count against you. Your dashboard shows the days remaining. When the trial ends your assistant pauses until you pick a plan; nothing is charged automatically and your data stays put.</p>
+        <h3>What happens when early access ends?</h3>
+        <p>Early users will get plenty of advance notice before paid plans are introduced. Nothing is charged automatically, and we will not surprise you with a bill.</p>
       </div>
       <div class="faq-item" onclick="this.classList.toggle('open')">
-        <h3>How does the 50% beta discount work?</h3>
-        <p>Subscribe before 31 December 2026 and 50% comes off every invoice for your first 12 months, on whichever plan you choose. From month 13 the plan renews at the standard price, and we'll email you before that happens. Switching plans during the 12 months keeps the discount.</p>
-      </div>
-      <div class="faq-item" onclick="this.classList.toggle('open')">
-        <h3>What if I go over my booking limit?</h3>
-        <p>We never block bookings. We email you to upgrade and bill $1 per booking over your limit until you do.</p>
-      </div>
-      <div class="faq-item" onclick="this.classList.toggle('open')">
-        <h3>Can I bring my own AI / voice provider?</h3>
-        <p>On the Scale plan you can plug in your own OpenAI, Anthropic, or ElevenLabs keys. Useful for compliance-sensitive industries.</p>
+        <h3>How do I share feedback?</h3>
+        <p>Email <a href="mailto:hello@reachaiapp.com">hello@reachaiapp.com</a>. We read every message.</p>
       </div>
     </div>
   </div>
@@ -219,11 +119,11 @@
 
 <section class="cta-section">
   <div class="container">
-    <h2>Try ReachAI free for 14 days.</h2>
-    <p>No credit card. 50% off your first 12 months when you subscribe.</p>
+    <h2>Start using ReachAI free.</h2>
+    <p>No credit card. Set up web chat and connect the calendar you already use.</p>
     <div class="cta-row">
-      <a href="get-started.html" class="btn btn-primary btn-lg">Start free trial →</a>
-      <a href="demo.html" class="btn btn-ghost btn-lg">See live demo</a>
+      <a href="get-started.html" class="btn btn-primary btn-lg">Get started free →</a>
+      <a href="demo.html" class="btn btn-ghost btn-lg">Try the live demo</a>
     </div>
   </div>
 </section>
@@ -233,11 +133,11 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="#fff"/><circle cx="8.5" cy="10" r="1.15" fill="#175A74"/><circle cx="12" cy="10" r="1.15" fill="#175A74"/><circle cx="15.5" cy="10" r="1.15" fill="#175A74"/></svg></span>ReachAI</a>
-        <p>The self-serve AI front desk for SMBs. Voice and chat — one assistant, one calendar.</p>
+        <p>24/7 AI web chat that books appointments into Google Calendar, Outlook, or Calendly. Voice is coming soon.</p>
       </div>
       <div class="footer-col">
         <h4>Product</h4>
-        <a href="demo.html">Live demos</a>
+        <a href="demo.html">Live demo</a>
         <a href="provider.html">Provider portal</a>
         <a href="integrations.html">Integrations</a>
         <a href="pricing.html">Pricing</a>
@@ -257,10 +157,11 @@
     </div>
     <div class="footer-bottom">
       <span>© ReachAI 2026</span>
-      <span>GDPR compliant · End-to-end encrypted</span>
+      <span>GDPR compliant · TLS in transit · AES-256 at rest</span>
     </div>
   </div>
 </footer>
 
+<script src="assets/site.js"></script>
 </body>
 </html>

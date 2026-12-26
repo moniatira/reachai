@@ -1,6 +1,6 @@
-# Vapi phone booking (BookRing demo)
+# Vapi phone booking (ReachAI demo)
 
-Connect your [BookRing assistant](https://dashboard.vapi.ai/assistants/62cc8a69-c0d5-4efb-a6b5-584c41b6d190) to inbound phone calls and optional booking tools.
+Connect your [ReachAI assistant](https://dashboard.vapi.ai/assistants/62cc8a69-c0d5-4efb-a6b5-584c41b6d190) to inbound phone calls and optional booking tools.
 
 ## 1. Phone number (required for “call to book”)
 

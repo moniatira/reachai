@@ -1,6 +1,6 @@
 # Google Calendar OAuth — setup
 
-Real sign-in uses Google’s OAuth screen (“BookRing wants to access your Google Calendar”).
+Real sign-in uses Google’s OAuth screen (“ReachAI wants to access your Google Calendar”).
 
 ## 1. Google Cloud project
 

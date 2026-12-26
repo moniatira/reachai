@@ -310,7 +310,7 @@
     renderSidebar();
 
     var c = cfg();
-    var biz = c.businessName || 'BookRing';
+    var biz = c.businessName || 'ReachAI';
     var intro = c.chatWelcome && String(c.chatWelcome).trim()
       ? String(c.chatWelcome).trim()
       : 'Hi! I am the ' + biz + ' assistant. What is your name?';

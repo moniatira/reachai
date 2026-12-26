@@ -60,7 +60,7 @@ cp .env.example .env
 npm run check-env
 ```
 
-## Dashboard (BookRing live demo)
+## Dashboard (ReachAI live demo)
 
 The demo **automatically** calls `GET /api/athena/booked` for the **current calendar month** when you open **Dashboard** (no form inputs). Bridge URL defaults to `http://127.0.0.1:3847`; department **82** is sent unless `ATHENA_DEPARTMENT_ID` is set in `.env`.
 
@@ -116,10 +116,10 @@ const booked = await listBookedAppointments(cfg, {
 // await bookAppointment(cfg, appointmentId, patientId, { /* optional fields */ });
 ```
 
-## BookRing wiring
+## ReachAI wiring
 
 - The static **live demo** continues to use CSV for local prototyping.
-- Production BookRing should call these helpers from your API layer after OAuth, map Athena appointments into the internal schedule model, and write confirmed bookings back via `bookAppointment` (or your workflow-approved endpoint).
+- Production ReachAI should call these helpers from your API layer after OAuth, map Athena appointments into the internal schedule model, and write confirmed bookings back via `bookAppointment` (or your workflow-approved endpoint).
 
 ## Disclaimer
 

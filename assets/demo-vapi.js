@@ -84,7 +84,7 @@
     widget.setAttribute('theme', 'dark');
     widget.setAttribute('accent-color', '#00e89b');
     widget.setAttribute('base-color', '#0e1812');
-    widget.setAttribute('main-label', 'Talk to ' + (c.businessName || 'BookRing'));
+    widget.setAttribute('main-label', 'Talk to ' + (c.businessName || 'ReachAI'));
     widget.setAttribute('start-button-text', 'Start call');
     widget.setAttribute('end-button-text', 'End call');
     widget.setAttribute('empty-voice-message', 'Talk to book an appointment');

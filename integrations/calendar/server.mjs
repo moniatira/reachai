@@ -91,7 +91,7 @@ const server = http.createServer(async (req, res) => {
 
   try {
     if (req.method === 'GET' && u.pathname === '/health') {
-      return sendJson(res, 200, { ok: true, service: 'bookring-calendar-bridge' });
+      return sendJson(res, 200, { ok: true, service: 'reachai-calendar-bridge' });
     }
 
     if (req.method === 'GET' && u.pathname === '/api/calendar/status') {
@@ -190,7 +190,7 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, HOST, () => {
   const st = loadConfig().status();
-  console.log(`BookRing calendar bridge  http://${HOST}:${PORT}`);
+  console.log(`ReachAI calendar bridge  http://${HOST}:${PORT}`);
   console.log('Providers configured:', Object.entries(st).filter(([, v]) => v.configured).map(([k]) => k).join(', ') || '(none — add .env)');
   console.log('OAuth callbacks: /api/calendar/callback/{google|microsoft|calendly}');
 });
