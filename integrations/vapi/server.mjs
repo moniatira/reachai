@@ -123,7 +123,7 @@ const server = http.createServer(async (req, res) => {
 
   try {
     if (req.method === 'GET' && u.pathname === '/health') {
-      return sendJson(res, 200, { ok: true, service: 'bookring-vapi-webhook' });
+      return sendJson(res, 200, { ok: true, service: 'reachai-vapi-webhook' });
     }
 
     if (req.method === 'GET' && u.pathname === '/api/bookings') {
@@ -150,7 +150,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`BookRing Vapi webhook http://${HOST}:${PORT}`);
+  console.log(`ReachAI Vapi webhook http://${HOST}:${PORT}`);
   console.log('  POST /webhook  — Vapi tool calls');
   console.log('  GET  /api/bookings — demo feed for demo.html');
 });

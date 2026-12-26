@@ -230,11 +230,13 @@ document.getElementById('step1-resend').addEventListener('click', async (ev) => 
 
 document.getElementById('step1-have-session').addEventListener('click', (ev) => {
   ev.preventDefault();
-  const token = prompt('Paste your session token here:');
-  if (token) {
-    window.location.hash = `session=${encodeURIComponent(token.trim())}`;
-    window.location.reload();
-  }
+  const raw = prompt('Paste the sign-in link from your email:');
+  if (!raw) return;
+  let token = raw.trim();
+  const match = token.match(/session=([^&]+)/);
+  if (match) token = decodeURIComponent(match[1]);
+  window.location.hash = `session=${encodeURIComponent(token)}`;
+  window.location.reload();
 });
 
 /* ============================================================

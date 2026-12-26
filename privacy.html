@@ -4,7 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Privacy Policy · ReachAI</title>
+<meta name="description" content="How ReachAI collects, uses, and protects workspace and conversation data. TLS in transit and AES-256 at rest.">
+<link rel="canonical" href="https://reachaiapp.com/privacy.html">
+<meta property="og:title" content="Privacy Policy · ReachAI">
+<meta property="og:description" content="How ReachAI collects, uses, and protects workspace and conversation data. TLS in transit and AES-256 at rest.">
+<meta property="og:url" content="https://reachaiapp.com/privacy.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Privacy Policy · ReachAI">
+<meta name="twitter:description" content="How ReachAI collects, uses, and protects workspace and conversation data. TLS in transit and AES-256 at rest.">
 <link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 
@@ -12,14 +23,19 @@
   <div class="container">
     <div class="nav">
       <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="#fff"/><circle cx="8.5" cy="10" r="1.15" fill="#175A74"/><circle cx="12" cy="10" r="1.15" fill="#175A74"/><circle cx="15.5" cy="10" r="1.15" fill="#175A74"/></svg></span>ReachAI</a>
-      <nav class="main-nav">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="site-nav">
         <a href="index.html">Product</a>
         <a href="integrations.html">Integrations</a>
-        <a href="pricing.html">Pricing</a>        <a href="demo.html">Demo</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="demo.html">Demo</a>
+        <a href="provider.html" class="nav-signin-mobile">Sign in</a>
       </nav>
-      <div style="display:flex;gap:8px">
+      <div class="nav-actions">
         <a href="provider.html" class="btn btn-ghost btn-sm">Sign in</a>
-        <a href="get-started.html" class="btn btn-primary btn-sm">Start free →</a>
+        <a href="get-started.html" class="btn btn-primary btn-sm">Get started free</a>
       </div>
     </div>
   </div>
@@ -68,7 +84,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="#fff"/><circle cx="8.5" cy="10" r="1.15" fill="#175A74"/><circle cx="12" cy="10" r="1.15" fill="#175A74"/><circle cx="15.5" cy="10" r="1.15" fill="#175A74"/></svg></span>ReachAI</a>
-        <p>The self-serve AI front desk for SMBs. Voice and chat — one assistant, one calendar.</p>
+        <p>24/7 AI web chat that books appointments into Google Calendar, Outlook, or Calendly. Voice is coming soon.</p>
       </div>
       <div class="footer-col">
         <h4>Product</h4>
@@ -92,10 +108,11 @@
     </div>
     <div class="footer-bottom">
       <span>© ReachAI 2026</span>
-      <span>GDPR compliant · End-to-end encrypted</span>
+      <span>GDPR compliant · TLS in transit · AES-256 at rest</span>
     </div>
   </div>
 </footer>
 
+<script src="assets/site.js"></script>
 </body>
 </html>

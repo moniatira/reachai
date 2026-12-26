@@ -1,5 +1,5 @@
 {
-  "name": "@bookring/calendar-bridge",
+  "name": "@reachai/calendar-bridge",
   "version": "0.1.0",
   "private": true,
   "description": "OAuth bridge for Google Calendar, Microsoft Outlook, and Calendly",

@@ -87,7 +87,7 @@
 
   function runSimStep() {
     var c = cfg();
-    var greet = c.businessName || 'BookRing';
+    var greet = c.businessName || 'ReachAI';
     var phoneIntro =
       c.phoneGreeting && String(c.phoneGreeting).trim()
         ? String(c.phoneGreeting).trim()

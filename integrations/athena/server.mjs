@@ -1,5 +1,5 @@
 /**
- * Local bridge: exposes read-only Athena appointment helpers + book for the BookRing dashboard.
+ * Local bridge: exposes read-only Athena appointment helpers + book for the ReachAI dashboard.
  * Secrets stay in .env (never in the browser). Run: npm run portal
  *
  * Binds to 127.0.0.1 by default.
@@ -71,7 +71,7 @@ const server = http.createServer(async (req, res) => {
 
   try {
     if (req.method === 'GET' && u.pathname === '/health') {
-      return sendJson(res, 200, { ok: true, service: 'bookring-athena-bridge' });
+      return sendJson(res, 200, { ok: true, service: 'reachai-athena-bridge' });
     }
 
     if (req.method === 'GET' && u.pathname === '/api/athena/status') {
@@ -205,7 +205,7 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, HOST, () => {
   const full = loadConfig({ requirePractice: true });
-  console.log(`BookRing Athena bridge  http://${HOST}:${PORT}`);
+  console.log(`ReachAI Athena bridge  http://${HOST}:${PORT}`);
   console.log(
     `Using ATHENA_PRACTICE_ID=${full.practiceId || '(unset)'}  ATHENA_PATIENT_ID=${full.patientId ? '[set]' : '(unset)'}`,
   );

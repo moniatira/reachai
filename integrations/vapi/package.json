@@ -1,5 +1,5 @@
 {
-  "name": "bookring-vapi-webhook",
+  "name": "reachai-vapi-webhook",
   "private": true,
   "type": "module",
   "scripts": {

@@ -197,7 +197,7 @@
 
     document.getElementById('portal-save-biz').onclick = function () {
       CPConfig.save({
-        businessName: document.getElementById('portal-biz-name').value.trim() || 'BookRing Demo',
+        businessName: document.getElementById('portal-biz-name').value.trim() || 'ReachAI Demo',
         portalPassword: document.getElementById('portal-pw').value.trim() || 'demo',
       });
       toast('Account settings saved.');
