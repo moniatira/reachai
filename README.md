@@ -9,17 +9,24 @@ Live site: [https://reachaiapp.com](https://reachaiapp.com)
 ## What's in this repo
 
 ```
-index.html         Landing page
-demo.html          Live interactive salon widget + setup preview
-pricing.html       Free early access
-integrations.html  Calendar integrations
-get-started.html   Setup wizard
-provider.html      Provider dashboard
-privacy.html       Privacy policy
-terms.html         Terms of service
-404.html           Not-found page
-styles.css         Shared design system
-wizard.js          Onboarding wizard
+index.html                         Landing page
+demo.html                          Live interactive salon widget + setup preview
+pricing.html                       Free early access
+integrations.html                  Calendar integrations
+guides.html                        SEO guide hub
+ai-appointment-booking-chat.html   AI booking chat guide
+google-calendar-ai-booking.html    Google Calendar booking guide
+squarespace-ai-booking.html        Squarespace embed guide
+wix-ai-booking.html                Wix embed guide
+shopify-ai-booking.html            Shopify conversational booking guide
+get-started.html                   Setup wizard
+provider.html                      Provider dashboard
+privacy.html                       Privacy policy
+terms.html                         Terms of service
+404.html                           Not-found page
+og-image.png                       Social preview image (1200×630)
+styles.css                         Shared design system
+wizard.js                          Onboarding wizard
 ```
 
 ## Brand

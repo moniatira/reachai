@@ -10,9 +10,15 @@
 <meta property="og:description" content="Sign in to your ReachAI dashboard to manage web chat, calendar connections, and bookings. Free during early access.">
 <meta property="og:url" content="https://reachaiapp.com/provider.html">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://reachaiapp.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ReachAI — Free AI chat that answers questions and books straight into your calendar (Google Calendar, Outlook, Calendly)">
+<meta property="og:site_name" content="ReachAI">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Provider Dashboard · ReachAI">
 <meta name="twitter:description" content="Sign in to your ReachAI dashboard to manage web chat, calendar connections, and bookings. Free during early access.">
+<meta name="twitter:image" content="https://reachaiapp.com/og-image.png">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -46,6 +52,7 @@
         <a href="integrations.html">Integrations</a>
         <a href="pricing.html">Pricing</a>
         <a href="demo.html">Demo</a>
+        <a href="guides.html">Guides</a>
         <a href="provider.html" class="nav-signin-mobile">Sign in</a>
       </nav>
       <div class="nav-actions">
@@ -301,7 +308,7 @@
         <p style="color:var(--text-muted);font-size:14px;margin-bottom:14px">Paste this line into your website just before <code style="background:var(--paper-2);padding:1px 6px;border-radius:4px;font-size:12px">&lt;/body&gt;</code>. The chat widget appears in the bottom-right corner.</p>
         <div style="position:relative">
           <div class="code-box" id="embed-code-box" style="filter:blur(5px);user-select:none;pointer-events:none">
-            <button class="code-copy" style="pointer-events:none">Copy</button>
+            <button class="code-copy" id="embed-copy-btn" type="button" style="pointer-events:none">Copy</button>
             <code id="dash-embed-code">Loading…</code>
           </div>
           <div id="embed-reveal-overlay" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(255,255,255,0.55);border-radius:10px;backdrop-filter:blur(1px)">
@@ -717,20 +724,51 @@ async function loadAppointmentsFull(slug) {
 
 // ── Embed code reveal ─────────────────────────────────────────────────────────
 
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise((resolve, reject) => {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.left = '-9999px';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      document.execCommand('copy') ? resolve() : reject(new Error('copy failed'));
+    } catch (e) {
+      reject(e);
+    } finally {
+      area.remove();
+    }
+  });
+}
+
 function revealEmbedCode() {
-  document.getElementById('embed-code-box').style.filter = '';
-  document.getElementById('embed-code-box').style.userSelect = '';
-  document.getElementById('embed-code-box').style.pointerEvents = '';
-  document.getElementById('embed-reveal-overlay').style.display = 'none';
-  // Wire up the copy button now that it's interactive
-  document.getElementById('embed-copy-btn').onclick = () => {
-    const code = document.getElementById('dash-embed-code').textContent;
-    navigator.clipboard.writeText(code).then(() => {
-      const btn = document.getElementById('embed-copy-btn');
+  const box = document.getElementById('embed-code-box');
+  const overlay = document.getElementById('embed-reveal-overlay');
+  const btn = document.getElementById('embed-copy-btn') || (box && box.querySelector('.code-copy'));
+  if (box) {
+    box.style.filter = '';
+    box.style.userSelect = '';
+    box.style.pointerEvents = '';
+  }
+  if (overlay) overlay.style.display = 'none';
+  if (!btn) return;
+  btn.style.pointerEvents = '';
+  btn.onclick = () => {
+    const codeEl = document.getElementById('dash-embed-code');
+    const code = codeEl ? codeEl.textContent : '';
+    copyText(code).then(() => {
       btn.textContent = '✓ Copied!';
       markCheck('check-embed', true);
       setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
-    }).catch(() => {});
+    }).catch(() => {
+      btn.textContent = 'Copy failed';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+    });
   };
 }
 
