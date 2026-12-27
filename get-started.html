@@ -121,6 +121,48 @@
         <span class="field-hint">We'll read your services and FAQ so your AI knows your business out of the box.</span>
       </label>
 
+      <div class="optional-block">
+        <div class="optional-block-head">
+          <strong>Local directory details</strong>
+          <span class="muted small">Optional — skip these to keep signup fast.</span>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Business category</span>
+          <select id="step2-category" class="input">
+            <option value="">Optional — pick a category…</option>
+            <option value="plumbing">Plumbing</option>
+            <option value="hvac">HVAC</option>
+            <option value="salon">Salon</option>
+            <option value="chiropractic">Chiropractic</option>
+            <option value="cleaning">Cleaning</option>
+            <option value="coaching">Coaching</option>
+            <option value="electrical">Electrical</option>
+            <option value="photography">Photography</option>
+            <option value="tutoring">Tutoring</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Service area zip codes</span>
+            <input type="text" id="step2-zips" class="input" placeholder="78701, 78702" inputmode="numeric" autocomplete="postal-code">
+            <span class="field-hint">Comma-separated 5-digit US zip codes.</span>
+          </label>
+          <label class="field">
+            <span class="field-label">Service radius (miles)</span>
+            <input type="number" id="step2-radius" class="input" placeholder="15" min="0" step="1">
+            <span class="field-hint">Optional.</span>
+          </label>
+        </div>
+
+        <label class="check-field">
+          <input type="checkbox" id="step2-directory-opt-in">
+          <span>List my business in ReachAI's upcoming local directory (optional — lets local customers find your live open slots by zip code)</span>
+        </label>
+      </div>
+
       <div class="extract-status" id="extract-status" hidden>
         <div class="extract-spinner" id="extract-spinner">
           <div class="spinner"></div>
