@@ -17,6 +17,10 @@ const initialState = {
   business_name: '',
   industry: '',
   website_url: '',
+  business_category: '',
+  service_zip_codes: '',
+  service_radius_miles: '',
+  directory_opt_in: false,
   extracted: null,
   calendar_provider: '',
   calendar_email: '',
@@ -149,14 +153,15 @@ async function handleMagicLinkReturn() {
     }
 
     // Clear the hash so refreshing doesn't try to re-use the token
-    window.history.replaceState({}, '', window.location.pathname);
+    window.history.replaceState({}, '', window.location.pathname + window.location.search);
 
     // Check for existing workspaces — returning users go straight to dashboard
     try {
       const workspaces = await api('GET', '/v1/workspaces/me');
       if (Array.isArray(workspaces) && workspaces.length > 0) {
         const completed = workspaces.find(w => w.onboarding_step === 'complete');
-        if (completed) {
+        const setupNew = new URLSearchParams(window.location.search).get('setup') === '1';
+        if (completed && !setupNew) {
           state.workspace_id = completed.id;
           state.slug = completed.slug;
           state.business_name = completed.name || '';
@@ -165,13 +170,15 @@ async function handleMagicLinkReturn() {
           return;
         }
         // In-progress workspace — restore and continue from calendar step
-        const inProgress = workspaces[0];
+        const inProgress = (setupNew && state.slug)
+          ? (workspaces.find(w => w.slug === state.slug) || workspaces.find(w => w.onboarding_step !== 'complete') || workspaces[0])
+          : workspaces[0];
         state.workspace_id = inProgress.id;
         state.slug = inProgress.slug;
         state.business_name = inProgress.name || '';
         saveState();
-        showStep(3);
-        hydrateStep3();
+        showStep(inProgress.onboarding_step === 'complete' ? 2 : 3);
+        if (inProgress.onboarding_step !== 'complete') hydrateStep3();
         return;
       }
     } catch (e) {
@@ -248,9 +255,52 @@ function hydrateStep2() {
   if (state.business_name) document.getElementById('step2-name').value = state.business_name;
   if (state.industry) document.getElementById('step2-industry').value = state.industry;
   if (state.website_url) document.getElementById('step2-website').value = state.website_url;
+  if (state.business_category) document.getElementById('step2-category').value = state.business_category;
+  if (state.service_zip_codes) document.getElementById('step2-zips').value = state.service_zip_codes;
+  if (state.service_radius_miles !== '' && state.service_radius_miles != null) {
+    document.getElementById('step2-radius').value = state.service_radius_miles;
+  }
+  document.getElementById('step2-directory-opt-in').checked = !!state.directory_opt_in;
   if (state.extracted) {
     renderExtraction(state.extracted);
   }
+}
+
+function parseServiceZips(raw) {
+  const text = String(raw || '').trim();
+  if (!text) return { ok: true, value: '' };
+  const parts = text.split(/[,;\s]+/).filter(Boolean);
+  const zips = [];
+  for (const part of parts) {
+    const digits = part.replace(/\D/g, '');
+    if (digits.length !== 5) {
+      return { ok: false, error: `Enter 5-digit US zip codes, like 78701. "${part}" is not valid.` };
+    }
+    if (!zips.includes(digits)) zips.push(digits);
+  }
+  return { ok: true, value: zips.join(', ') };
+}
+
+function directoryPayloadFromStep2() {
+  const category = document.getElementById('step2-category').value;
+  const zipParsed = parseServiceZips(document.getElementById('step2-zips').value);
+  const radiusRaw = document.getElementById('step2-radius').value.trim();
+  const optIn = document.getElementById('step2-directory-opt-in').checked;
+  if (!zipParsed.ok) return zipParsed;
+  let radius = null;
+  if (radiusRaw !== '') {
+    radius = parseInt(radiusRaw, 10);
+    if (!Number.isFinite(radius) || radius < 0) {
+      return { ok: false, error: 'Service radius must be a whole number of miles.' };
+    }
+  }
+  return {
+    ok: true,
+    business_category: category || '',
+    service_zip_codes: zipParsed.value,
+    service_radius_miles: radius,
+    directory_opt_in: optIn,
+  };
 }
 
 document.getElementById('step2-back').addEventListener('click', () => showStep(1));
@@ -259,9 +309,14 @@ document.getElementById('step2-submit').addEventListener('click', async () => {
   const name = document.getElementById('step2-name').value.trim();
   const industry = document.getElementById('step2-industry').value;
   const website = document.getElementById('step2-website').value.trim();
+  const directory = directoryPayloadFromStep2();
 
   if (!name) {
     showError('Business name is required.');
+    return;
+  }
+  if (!directory.ok) {
+    showError(directory.error);
     return;
   }
 
@@ -272,7 +327,12 @@ document.getElementById('step2-submit').addEventListener('click', async () => {
   try {
     // Create workspace (or reuse if already created)
     if (!state.workspace_id) {
-      const ws = await api('POST', '/v1/onboarding/start', { business_name: name });
+      const startBody = { business_name: name };
+      if (directory.business_category) startBody.business_category = directory.business_category;
+      if (directory.service_zip_codes) startBody.service_zip_codes = directory.service_zip_codes;
+      if (directory.service_radius_miles != null) startBody.service_radius_miles = directory.service_radius_miles;
+      startBody.directory_opt_in = !!directory.directory_opt_in;
+      const ws = await api('POST', '/v1/onboarding/start', startBody);
       state.workspace_id = ws.id;
       state.slug = ws.slug;
       saveState();
@@ -283,11 +343,19 @@ document.getElementById('step2-submit').addEventListener('click', async () => {
     if (name) body.business_name = name;
     if (industry) body.industry = industry;
     if (website) body.website_url = website.startsWith('http') ? website : `https://${website}`;
+    if (directory.business_category) body.business_category = directory.business_category;
+    if (directory.service_zip_codes) body.service_zip_codes = directory.service_zip_codes;
+    if (directory.service_radius_miles != null) body.service_radius_miles = directory.service_radius_miles;
+    body.directory_opt_in = !!directory.directory_opt_in;
 
     await api('PATCH', '/v1/onboarding/business', body);
     state.business_name = name;
     state.industry = industry;
     state.website_url = body.website_url || '';
+    state.business_category = directory.business_category;
+    state.service_zip_codes = directory.service_zip_codes;
+    state.service_radius_miles = directory.service_radius_miles == null ? '' : directory.service_radius_miles;
+    state.directory_opt_in = !!directory.directory_opt_in;
     saveState();
 
     // If website provided AND extraction not yet done, trigger extraction
@@ -614,13 +682,16 @@ document.addEventListener('DOMContentLoaded', async () => {
       const workspaces = await api('GET', '/v1/workspaces/me');
       if (Array.isArray(workspaces) && workspaces.length > 0) {
         const completed = workspaces.find(w => w.onboarding_step === 'complete');
-        if (completed) {
+        const setupNew = new URLSearchParams(window.location.search).get('setup') === '1';
+        if (completed && !setupNew) {
           // Setup already done — send straight to dashboard
           window.location.href = `provider.html?slug=${encodeURIComponent(completed.slug)}`;
           return;
         }
         // Mid-wizard — restore and resume at calendar step
-        const inProgress = workspaces[0];
+        const inProgress = (setupNew && state.slug)
+          ? (workspaces.find(w => w.slug === state.slug) || workspaces.find(w => w.onboarding_step !== 'complete') || workspaces[0])
+          : workspaces[0];
         resetState();
         state.session_token = savedToken;
         state.workspace_id = inProgress.id;
@@ -629,8 +700,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         saveState();
         hydrateStep2();
         hydrateStep4();
-        showStep(3);
-        hydrateStep3();
+        const resumeStep = inProgress.onboarding_step === 'complete' ? 2 : 3;
+        showStep(resumeStep);
+        if (resumeStep === 3) hydrateStep3();
         return;
       }
     } catch (e) {

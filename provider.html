@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   body{background:var(--paper)}
-  .dash-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:24px;overflow-x:auto}
+  .dash-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:24px;overflow-x:auto;max-width:100%}
   .dash-tab{padding:10px 16px;font-size:14px;color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent;font-weight:500;transition:.15s;white-space:nowrap}
   .dash-tab:hover{color:var(--ink)}
   .dash-tab.active{color:var(--indigo);border-bottom-color:var(--indigo)}
@@ -56,6 +56,11 @@
         <a href="provider.html" class="nav-signin-mobile">Sign in</a>
       </nav>
       <div class="nav-actions">
+        <div class="workspace-switcher" id="workspace-switcher" hidden>
+          <label class="sr-only" for="workspace-switcher-select">Switch workspace</label>
+          <select id="workspace-switcher-select" aria-label="Switch workspace"></select>
+        </div>
+        <button class="btn btn-ghost btn-sm" type="button" id="add-workspace-btn" hidden>+ Add workspace</button>
         <span style="font-size:13px;color:var(--text-muted)" id="dash-workspace-label">Loading…</span>
         <div style="width:32px;height:32px;border-radius:50%;background:var(--indigo);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600" id="dash-user-initials">?</div>
       </div>
@@ -76,11 +81,14 @@
       <a href="#" onclick="showTab('assistant');return false">🤖 Assistant</a>
       <a href="#" onclick="showTab('channels');return false">📡 Channels</a>
       <a href="#" onclick="showTab('calendar');return false">📅 Calendar</a>
+      <a href="#" onclick="showTab('staff');return false">👥 Staff</a>
       <a href="#" onclick="showTab('services');return false">✂️ Services</a>
       <a href="#" onclick="showTab('embed');return false">{ } Embed code</a>
+      <a href="#" onclick="showTab('settings');return false">⚙ Settings</a>
     </div>
     <div class="sidebar-section">
       <h4>Reports</h4>
+      <a href="#" onclick="showTab('utilization',event);return false">📈 Utilization</a>
       <a href="#" onclick="showTab('reports',event);return false">📊 Reports & exports</a>
     </div>
     <div class="sidebar-section">
@@ -109,11 +117,14 @@
       <div class="dash-tab" onclick="showTab('assistant', event)">Assistant</div>
       <div class="dash-tab" onclick="showTab('channels', event)">Channels</div>
       <div class="dash-tab" onclick="showTab('calendar', event)">Calendar</div>
+      <div class="dash-tab" onclick="showTab('staff', event)">Staff</div>
       <div class="dash-tab" onclick="showTab('services', event)">Services</div>
       <div class="dash-tab" onclick="showTab('embed', event)">Embed</div>
       <div class="dash-tab" onclick="showTab('conversations', event)">Conversations</div>
       <div class="dash-tab" onclick="showTab('appointments', event)">Appointments</div>
+      <div class="dash-tab" onclick="showTab('utilization', event)">Utilization</div>
       <div class="dash-tab" onclick="showTab('reports', event)">Reports</div>
+      <div class="dash-tab" onclick="showTab('settings', event)">Settings</div>
     </div>
 
     <div id="overview" class="tab-panel active">
@@ -263,6 +274,31 @@
       </div>
     </div>
 
+    <div id="staff" class="tab-panel">
+      <div class="panel">
+        <div class="panel-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <h3>Team & staff calendars</h3>
+          <button class="btn btn-primary btn-sm" type="button" id="staff-add-btn">+ Add staff member</button>
+        </div>
+        <p style="color:var(--text-muted);font-size:14px;margin-bottom:16px">Pool team calendars so ReachAI can offer live openings across staff. Solo owners can skip this — your connected calendar already handles booking.</p>
+        <div class="form-group" style="max-width:320px">
+          <label for="booking-routing-select">Booking routing</label>
+          <select id="booking-routing-select">
+            <option value="least_booked">Least booked</option>
+            <option value="round_robin">Round robin</option>
+          </select>
+          <div class="hint">Used when a customer does not ask for a specific person.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
+          <button class="btn btn-ghost btn-sm" type="button" id="booking-routing-save">Save routing</button>
+          <span id="booking-routing-msg" style="font-size:13px"></span>
+        </div>
+        <div id="staff-list">
+          <div style="padding:24px;text-align:center;color:var(--text-muted);font-size:14px">Loading staff…</div>
+        </div>
+      </div>
+    </div>
+
     <div id="services" class="tab-panel">
       <div class="panel">
         <div class="panel-header" style="display:flex;align-items:center;justify-content:space-between">
@@ -334,6 +370,104 @@
       </div>
     </div>
 
+    <div id="utilization" class="tab-panel">
+      <div class="panel">
+        <div class="panel-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <h3>Utilization & master calendar</h3>
+          <div class="range-pills" id="util-range-pills">
+            <button type="button" class="range-pill active" data-range="this_week">This week</button>
+            <button type="button" class="range-pill" data-range="next_7">Next 7 days</button>
+            <button type="button" class="range-pill" data-range="last_30">Last 30 days</button>
+          </div>
+        </div>
+        <div class="util-toolbar">
+          <label>From <input type="date" id="util-start-date"></label>
+          <label>To <input type="date" id="util-end-date"></label>
+          <label>Staff
+            <select id="util-staff-filter">
+              <option value="">All staff</option>
+            </select>
+          </label>
+          <label id="util-scope-wrap" hidden>Scope
+            <select id="util-scope-select">
+              <option value="workspace">This workspace</option>
+              <option value="owner">All workspaces</option>
+            </select>
+          </label>
+          <button class="btn btn-ghost btn-sm" type="button" id="util-refresh-btn">Refresh</button>
+        </div>
+        <div id="util-status" class="ops-status">Loading utilization…</div>
+        <div class="metric-grid" id="util-summary-cards" hidden>
+          <div class="metric">
+            <div class="metric-label">Total bookings</div>
+            <div class="metric-value" id="util-total-bookings">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Total booked hours</div>
+            <div class="metric-value" id="util-total-hours">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Overall utilization</div>
+            <div class="metric-value" id="util-overall-pct">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Busiest / most available</div>
+            <div class="metric-value" id="util-busiest" style="font-size:16px">—</div>
+            <div class="metric-change" id="util-least"></div>
+          </div>
+        </div>
+        <div id="util-staff-table"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><h3>Master calendar</h3></div>
+        <div id="master-cal-list">
+          <div class="ops-status">Loading schedule…</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="settings" class="tab-panel">
+      <div class="panel">
+        <div class="panel-header"><h3>Directory & service area</h3></div>
+        <p style="color:var(--text-muted);font-size:14px;margin-bottom:16px">These details stay optional. Turn on the directory listing whenever you want local customers to find live openings by zip code.</p>
+        <div class="form-group">
+          <label for="settings-category">Business category</label>
+          <select id="settings-category">
+            <option value="">Not set</option>
+            <option value="plumbing">Plumbing</option>
+            <option value="hvac">HVAC</option>
+            <option value="salon">Salon</option>
+            <option value="chiropractic">Chiropractic</option>
+            <option value="cleaning">Cleaning</option>
+            <option value="coaching">Coaching</option>
+            <option value="electrical">Electrical</option>
+            <option value="photography">Photography</option>
+            <option value="tutoring">Tutoring</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="settings-zips">Service area zip codes</label>
+            <input type="text" id="settings-zips" placeholder="78701, 78702">
+            <div class="hint">Comma-separated 5-digit US zip codes.</div>
+          </div>
+          <div class="form-group">
+            <label for="settings-radius">Service radius (miles)</label>
+            <input type="number" id="settings-radius" min="0" step="1" placeholder="15">
+          </div>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="settings-directory-opt-in">
+          <span>List my business in ReachAI's upcoming local directory (optional — lets local customers find your live open slots by zip code)</span>
+        </label>
+        <div style="margin-top:16px;display:flex;align-items:center;gap:12px">
+          <button class="btn btn-primary" type="button" id="settings-save-btn">Save directory settings</button>
+          <span id="settings-save-msg" style="font-size:13px"></span>
+        </div>
+      </div>
+    </div>
+
     <div id="reports" class="tab-panel">
       <h3 style="margin-bottom:20px">Download reports</h3>
       <div class="panel" style="margin-bottom:16px">
@@ -355,6 +489,73 @@
     </div>
 
   </main>
+</div>
+
+<div class="ops-modal" id="staff-modal" hidden>
+  <div class="ops-modal-card" role="dialog" aria-labelledby="staff-modal-title">
+    <h3 id="staff-modal-title">Add staff member</h3>
+    <input type="hidden" id="staff-edit-id">
+    <div class="form-group">
+      <label for="staff-form-name">Name</label>
+      <input type="text" id="staff-form-name" placeholder="e.g. Aisha">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="staff-form-role">Role</label>
+        <input type="text" id="staff-form-role" placeholder="Stylist, technician…">
+      </div>
+      <div class="form-group">
+        <label for="staff-form-color">Color</label>
+        <input type="color" id="staff-form-color" value="#175A74">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="staff-form-email">Email</label>
+        <input type="email" id="staff-form-email" placeholder="optional">
+      </div>
+      <div class="form-group">
+        <label for="staff-form-phone">Phone</label>
+        <input type="tel" id="staff-form-phone" placeholder="optional">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="staff-form-capacity">Daily capacity (minutes)</label>
+        <input type="number" id="staff-form-capacity" min="0" step="15" placeholder="480">
+      </div>
+      <div class="form-group">
+        <label for="staff-form-provider">Calendar provider</label>
+        <select id="staff-form-provider">
+          <option value="internal">Internal calendar</option>
+          <option value="google">Google Calendar</option>
+          <option value="outlook">Outlook</option>
+          <option value="calendly">Calendly</option>
+        </select>
+      </div>
+    </div>
+    <div class="ops-modal-actions">
+      <button class="btn btn-ghost" type="button" id="staff-modal-cancel">Cancel</button>
+      <button class="btn btn-primary" type="button" id="staff-modal-save">Save staff member</button>
+    </div>
+    <p id="staff-modal-msg" class="ops-status"></p>
+  </div>
+</div>
+
+<div class="ops-modal" id="workspace-modal" hidden>
+  <div class="ops-modal-card" role="dialog" aria-labelledby="workspace-modal-title">
+    <h3 id="workspace-modal-title">Add workspace</h3>
+    <p style="color:var(--text-muted);font-size:14px;margin-bottom:16px">Create another location or brand. You can finish calendar setup right after.</p>
+    <div class="form-group">
+      <label for="workspace-form-name">Business name</label>
+      <input type="text" id="workspace-form-name" placeholder="e.g. Northside Plumbing">
+    </div>
+    <div class="ops-modal-actions">
+      <button class="btn btn-ghost" type="button" id="workspace-modal-cancel">Cancel</button>
+      <button class="btn btn-primary" type="button" id="workspace-modal-save">Create workspace</button>
+    </div>
+    <p id="workspace-modal-msg" class="ops-status"></p>
+  </div>
 </div>
 
 <script>
@@ -389,6 +590,7 @@ function showTab(tabId, evt) {
   else if (tabId === 'assistant') loadKnowledgeDocs(slug);
   else if (tabId === 'services') loadServices(slug);
   else if (tabId === 'channels') renderChannelsTab();
+  if (typeof window.onProviderOpsTab === 'function') window.onProviderOpsTab(tabId, slug);
 }
 
 function getSession() {
@@ -410,7 +612,14 @@ async function dashApi(path) {
   if (sess.session_token) headers['Authorization'] = `Bearer ${sess.session_token}`;
   const r = await fetch(API_BASE + path, { headers });
   if (r.status === 401 || r.status === 403) throw new AuthError(`HTTP ${r.status}`);
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  if (!r.ok) {
+    let detail = `HTTP ${r.status}`;
+    try {
+      const data = await r.json();
+      if (data && (data.detail || data.message)) detail = typeof data.detail === 'string' ? data.detail : (data.message || detail);
+    } catch (e) {}
+    throw new Error(detail);
+  }
   return r.json();
 }
 
@@ -631,7 +840,14 @@ async function dashApiPost(path, body) {
   if (sess.session_token) headers['Authorization'] = `Bearer ${sess.session_token}`;
   const r = await fetch(API_BASE + path, { method: 'POST', headers, body: JSON.stringify(body) });
   if (r.status === 401 || r.status === 403) throw new AuthError(`HTTP ${r.status}`);
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  if (!r.ok) {
+    let detail = `HTTP ${r.status}`;
+    try {
+      const data = await r.json();
+      if (data && (data.detail || data.message)) detail = typeof data.detail === 'string' ? data.detail : (data.message || detail);
+    } catch (e) {}
+    throw new Error(detail);
+  }
   return r.json();
 }
 
@@ -641,7 +857,14 @@ async function dashApiPatch(path, body) {
   if (sess.session_token) headers['Authorization'] = `Bearer ${sess.session_token}`;
   const r = await fetch(API_BASE + path, { method: 'PATCH', headers, body: JSON.stringify(body) });
   if (r.status === 401 || r.status === 403) throw new AuthError(`HTTP ${r.status}`);
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  if (!r.ok) {
+    let detail = `HTTP ${r.status}`;
+    try {
+      const data = await r.json();
+      if (data && (data.detail || data.message)) detail = typeof data.detail === 'string' ? data.detail : (data.message || detail);
+    } catch (e) {}
+    throw new Error(detail);
+  }
   return r.json();
 }
 
@@ -651,7 +874,15 @@ async function dashApiDelete(path) {
   if (sess.session_token) headers['Authorization'] = `Bearer ${sess.session_token}`;
   const r = await fetch(API_BASE + path, { method: 'DELETE', headers });
   if (r.status === 401 || r.status === 403) throw new AuthError(`HTTP ${r.status}`);
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  if (!r.ok) {
+    let detail = `HTTP ${r.status}`;
+    try {
+      const data = await r.json();
+      if (data && (data.detail || data.message)) detail = typeof data.detail === 'string' ? data.detail : (data.message || detail);
+    } catch (e) {}
+    throw new Error(detail);
+  }
+  if (r.status === 204) return {};
   return r.json();
 }
 
@@ -1106,6 +1337,11 @@ async function loadDashboard() {
   }
 
   _currentSlug = slug;
+  try {
+    const sessNow = getSession();
+    sessNow.slug = slug;
+    localStorage.setItem(WIZARD_KEY, JSON.stringify(sessNow));
+  } catch (e) {}
 
   if (!slug) {
     document.getElementById('dash-welcome').textContent = 'Dashboard';
@@ -1218,6 +1454,10 @@ async function loadDashboard() {
     document.getElementById('dash-appts').innerHTML =
       '<div style="padding:24px;text-align:center;color:var(--text-muted);font-size:14px">Could not load appointments.</div>';
   }
+
+  if (typeof window.initProviderOps === 'function') {
+    try { await window.initProviderOps(); } catch (e) { console.warn('Dashboard extras failed:', e); }
+  }
 }
 
 function renderChannelsTab() {
@@ -1262,6 +1502,7 @@ function renderChannelsTab() {
 
 document.addEventListener('DOMContentLoaded', loadDashboard);
 </script>
+<script src="assets/provider-ops.js"></script>
 <script src="assets/site.js"></script>
 
 </body>
