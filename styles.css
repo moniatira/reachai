@@ -483,6 +483,8 @@ a:focus-visible{outline:2px solid var(--indigo);outline-offset:3px;border-radius
   .section{padding:72px 0}
   h1{font-size:34px}
   .hero-meta{padding-right:72px}
+  .demo-card{padding-right:56px}
   .trade-card{padding-right:56px}
-  .cta-section{padding-bottom:108px}
+  .cta-section{padding-bottom:120px}
+  .cta-section p{padding:0 64px}
 }
