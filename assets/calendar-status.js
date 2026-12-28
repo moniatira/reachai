@@ -32,7 +32,7 @@
       '<div class="cal-sync-banner off">' +
       '<span class="cal-sync-dot" aria-hidden="true"></span>' +
       '<span><strong>Calendar not connected</strong> — ' +
-      '<a href="provider.html">Sign in to provider portal</a> or ' +
+      '<a href="get-started.html">Get started</a> or ' +
       '<a href="demo.html#calendar">connect on Calendar tab</a> to sync busy times.</span>' +
       '</div>'
     );

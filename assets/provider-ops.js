@@ -8,6 +8,8 @@
   let _staff = [];
   let _workspaces = [];
   let _utilRange = 'this_week';
+  let _lastUtil = null;
+  let _lastBookings = [];
 
   function esc(str) {
     return String(str == null ? '' : str)
@@ -88,6 +90,173 @@
     if (h && m) return h + 'h ' + m + 'm';
     if (h) return h + 'h';
     return m + 'm';
+  }
+
+  function csvEscape(value) {
+    const text = String(value == null ? '' : value);
+    if (/[",\n\r]/.test(text)) return '"' + text.replace(/"/g, '""') + '"';
+    return text;
+  }
+
+  function downloadCsv(filename, rows) {
+    const csv = rows.map(function (row) {
+      return row.map(csvEscape).join(',');
+    }).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function complianceKey(slug) {
+    return 'reachai_compliance_' + (slug || 'workspace');
+  }
+
+  function defaultCompliance() {
+    const business = (_workspace && _workspace.name) || 'your business';
+    return {
+      quiet_hours_start: '08:00',
+      quiet_hours_end: '20:00',
+      stop_opt_out_enabled: true,
+      ai_disclosure: "Hi, I'm an AI assistant for " + business + ". I can answer questions and book appointments.",
+      owner_approval_before_send: true,
+    };
+  }
+
+  function loadCompliance() {
+    const defaults = defaultCompliance();
+    try {
+      const raw = localStorage.getItem(complianceKey(_currentSlug));
+      if (!raw) return defaults;
+      const parsed = JSON.parse(raw);
+      return {
+        quiet_hours_start: parsed.quiet_hours_start || defaults.quiet_hours_start,
+        quiet_hours_end: parsed.quiet_hours_end || defaults.quiet_hours_end,
+        stop_opt_out_enabled: true,
+        ai_disclosure: parsed.ai_disclosure || defaults.ai_disclosure,
+        owner_approval_before_send: parsed.owner_approval_before_send !== false,
+      };
+    } catch (e) {
+      return defaults;
+    }
+  }
+
+  function fillComplianceForm() {
+    const prefs = loadCompliance();
+    const start = document.getElementById('compliance-quiet-start');
+    const end = document.getElementById('compliance-quiet-end');
+    const disclosure = document.getElementById('compliance-disclosure');
+    const approval = document.getElementById('compliance-owner-approval');
+    if (start) start.value = prefs.quiet_hours_start;
+    if (end) end.value = prefs.quiet_hours_end;
+    if (disclosure) disclosure.value = prefs.ai_disclosure;
+    if (approval) approval.checked = !!prefs.owner_approval_before_send;
+  }
+
+  function saveCompliance() {
+    const msg = document.getElementById('compliance-save-msg');
+    if (!_currentSlug) {
+      if (msg) { msg.style.color = '#A32D2D'; msg.textContent = 'Sign in to a workspace first.'; }
+      return;
+    }
+    const prefs = {
+      quiet_hours_start: (document.getElementById('compliance-quiet-start') || {}).value || '08:00',
+      quiet_hours_end: (document.getElementById('compliance-quiet-end') || {}).value || '20:00',
+      stop_opt_out_enabled: true,
+      ai_disclosure: ((document.getElementById('compliance-disclosure') || {}).value || '').trim(),
+      owner_approval_before_send: !!(document.getElementById('compliance-owner-approval') || {}).checked,
+    };
+    try {
+      localStorage.setItem(complianceKey(_currentSlug), JSON.stringify(prefs));
+      if (msg) {
+        msg.style.color = 'var(--teal)';
+        msg.textContent = '✓ Saved in this browser. Backend sync is not wired yet.';
+      }
+    } catch (e) {
+      if (msg) { msg.style.color = '#A32D2D'; msg.textContent = 'Could not save preferences in this browser.'; }
+    }
+  }
+
+  async function exportBookingsCsv() {
+    const btn = document.getElementById('bookings-export-btn');
+    if (!_currentSlug) return;
+    if (btn) { btn.disabled = true; btn.textContent = 'Exporting…'; }
+    try {
+      const appts = await apiGet('/v1/workspaces/' + _currentSlug + '/appointments?limit=500');
+      _lastBookings = Array.isArray(appts) ? appts : [];
+      const rows = [[
+        'id', 'customer_name', 'customer_email', 'service_name', 'channel',
+        'scheduled_for', 'duration_minutes', 'staff_name', 'status',
+      ]];
+      _lastBookings.forEach(function (b) {
+        rows.push([
+          b.id, b.customer_name, b.customer_email, b.service_name, b.channel,
+          b.scheduled_for, b.duration_minutes, b.staff_name || '', b.status || '',
+        ]);
+      });
+      downloadCsv((_currentSlug || 'workspace') + '-bookings.csv', rows);
+    } catch (e) {
+      alert('Could not export bookings: ' + e.message);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = 'Export bookings CSV'; }
+    }
+  }
+
+  function utilizationRows(data) {
+    const rows = [[
+      'workspace', 'staff', 'role', 'utilization_pct', 'bookings_count',
+      'completed_count', 'cancelled_count', 'booked_minutes', 'available_minutes', 'next_open_slot',
+    ]];
+    function addStaff(workspaceName, staff) {
+      (staff || []).forEach(function (s) {
+        rows.push([
+          workspaceName || '',
+          s.name || '',
+          s.role || '',
+          s.utilization_pct == null ? '' : s.utilization_pct,
+          s.bookings_count == null ? '' : s.bookings_count,
+          s.completed_count == null ? '' : s.completed_count,
+          s.cancelled_count == null ? '' : s.cancelled_count,
+          s.booked_minutes == null ? '' : s.booked_minutes,
+          s.available_minutes == null ? '' : s.available_minutes,
+          s.next_open_slot || '',
+        ]);
+      });
+    }
+    if (data && Array.isArray(data.workspaces)) {
+      data.workspaces.forEach(function (report) {
+        addStaff(report.workspace_name || report.workspace_slug || '', report.staff);
+      });
+    } else if (data) {
+      addStaff(data.workspace_name || data.workspace_slug || '', data.staff);
+    }
+    if (data && data.rollup) {
+      rows.push([]);
+      rows.push(['rollup_total_bookings', data.rollup.total_bookings == null ? '' : data.rollup.total_bookings]);
+      rows.push(['rollup_total_booked_hours', data.rollup.total_booked_hours == null ? '' : data.rollup.total_booked_hours]);
+      rows.push(['rollup_overall_utilization_pct', data.rollup.overall_utilization_pct == null ? '' : data.rollup.overall_utilization_pct]);
+    }
+    return rows;
+  }
+
+  async function exportUtilizationCsv() {
+    const btn = document.getElementById('util-export-btn');
+    if (!_currentSlug) return;
+    if (btn) { btn.disabled = true; btn.textContent = 'Exporting…'; }
+    try {
+      if (!_lastUtil) await loadUtilizationView();
+      if (!_lastUtil) throw new Error('Utilization data is not loaded yet.');
+      downloadCsv((_currentSlug || 'workspace') + '-utilization.csv', utilizationRows(_lastUtil));
+    } catch (e) {
+      alert('Could not export utilization: ' + e.message);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = 'Export utilization CSV'; }
+    }
   }
 
   function persistSlug(slug) {
@@ -508,9 +677,11 @@
       let util;
       if (scope === 'owner') {
         util = await apiGet('/v1/utilization?start_date=' + encodeURIComponent(range.start) + '&end_date=' + encodeURIComponent(range.end));
+        _lastUtil = util;
         renderOwnerUtilization(util);
       } else {
         util = await apiGet('/v1/workspaces/' + _currentSlug + '/utilization?start_date=' + encodeURIComponent(range.start) + '&end_date=' + encodeURIComponent(range.end));
+        _lastUtil = util;
         renderUtilization(util);
       }
       let calPath = '/v1/workspaces/' + _currentSlug + '/master-calendar?start_date=' + encodeURIComponent(range.start) + '&end_date=' + encodeURIComponent(range.end);
@@ -518,6 +689,7 @@
       const cal = await apiGet(calPath);
       renderMasterCalendar(cal);
     } catch (e) {
+      _lastUtil = null;
       if (status) status.textContent = 'Could not load utilization. The server may be waking up — try again in a moment.';
       if (master) master.innerHTML = '<div class="ops-status">Could not load the master calendar. <button class="btn btn-ghost btn-sm" type="button" id="util-retry-inline">Try again</button></div>';
       const retry = document.getElementById('util-retry-inline');
@@ -543,6 +715,12 @@
     document.getElementById('staff-modal-save').addEventListener('click', saveStaffMember);
     document.getElementById('booking-routing-save').addEventListener('click', saveRouting);
     document.getElementById('settings-save-btn').addEventListener('click', saveDirectorySettings);
+    const complianceSave = document.getElementById('compliance-save-btn');
+    if (complianceSave) complianceSave.addEventListener('click', saveCompliance);
+    const bookingsExport = document.getElementById('bookings-export-btn');
+    if (bookingsExport) bookingsExport.addEventListener('click', exportBookingsCsv);
+    const utilExport = document.getElementById('util-export-btn');
+    if (utilExport) utilExport.addEventListener('click', exportUtilizationCsv);
     document.getElementById('util-refresh-btn').addEventListener('click', loadUtilizationView);
     document.getElementById('util-staff-filter').addEventListener('change', loadUtilizationView);
     const scope = document.getElementById('util-scope-select');
@@ -582,11 +760,15 @@
     if (!_currentSlug) return;
     if (tabId === 'staff') loadStaff();
     if (tabId === 'utilization') loadUtilizationView();
-    if (tabId === 'settings') fillSettingsForm();
+    if (tabId === 'settings') {
+      fillSettingsForm();
+      fillComplianceForm();
+    }
   };
   window.initProviderOps = async function () {
     bindOpsUi();
     fillSettingsForm();
+    fillComplianceForm();
     await loadWorkspaces();
     if (document.getElementById('staff') && document.getElementById('staff').classList.contains('active')) {
       await loadStaff();

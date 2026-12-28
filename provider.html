@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Provider Dashboard · ReachAI</title>
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Sign in to your ReachAI dashboard to manage web chat, calendar connections, and bookings. Free during early access.">
 <link rel="canonical" href="https://reachaiapp.com/provider.html">
 <meta property="og:title" content="Provider Dashboard · ReachAI">
@@ -53,22 +54,39 @@
         <a href="pricing.html">Pricing</a>
         <a href="demo.html">Demo</a>
         <a href="guides.html">Guides</a>
-        <a href="provider.html" class="nav-signin-mobile">Sign in</a>
       </nav>
-      <div class="nav-actions">
+      <div class="nav-actions" id="provider-auth-chrome" hidden>
         <div class="workspace-switcher" id="workspace-switcher" hidden>
           <label class="sr-only" for="workspace-switcher-select">Switch workspace</label>
           <select id="workspace-switcher-select" aria-label="Switch workspace"></select>
         </div>
         <button class="btn btn-ghost btn-sm" type="button" id="add-workspace-btn" hidden>+ Add workspace</button>
-        <span style="font-size:13px;color:var(--text-muted)" id="dash-workspace-label">Loading…</span>
+        <span style="font-size:13px;color:var(--text-muted)" id="dash-workspace-label"></span>
         <div style="width:32px;height:32px;border-radius:50%;background:var(--indigo);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600" id="dash-user-initials">?</div>
       </div>
     </div>
   </div>
 </header>
 
-<div class="dashboard">
+<section class="admin-gate" id="provider-gate">
+  <div class="admin-gate-card">
+    <p class="admin-kicker">Provider portal</p>
+    <h1>Sign in to your dashboard</h1>
+    <p class="admin-lead">Enter your email to get a sign-in link. Workspace bookings, conversations, and settings stay hidden until ReachAI confirms your session.</p>
+    <form id="provider-signin-form" autocomplete="on">
+      <div class="form-group">
+        <label for="signin-email">Email</label>
+        <input type="email" id="signin-email" class="input" placeholder="you@example.com" autocomplete="email">
+      </div>
+      <div class="admin-gate-actions">
+        <button class="btn btn-brand" type="submit" id="signin-btn">Send sign-in link</button>
+      </div>
+      <p class="admin-error" id="signin-msg" hidden></p>
+    </form>
+  </div>
+</section>
+
+<div class="dashboard" id="provider-app" hidden>
   <aside class="sidebar">
     <div class="sidebar-section">
       <h4>Workspace</h4>
@@ -365,7 +383,10 @@
 
     <div id="appointments" class="tab-panel">
       <div class="panel">
-        <div class="panel-header"><h3>All appointments</h3></div>
+        <div class="panel-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <h3>Bookings</h3>
+          <button class="btn btn-ghost btn-sm" type="button" id="bookings-export-btn">Export bookings CSV</button>
+        </div>
         <div id="appt-full-list" style="padding:24px;text-align:center;color:var(--text-muted);font-size:14px">Loading…</div>
       </div>
     </div>
@@ -395,6 +416,7 @@
             </select>
           </label>
           <button class="btn btn-ghost btn-sm" type="button" id="util-refresh-btn">Refresh</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="util-export-btn">Export utilization CSV</button>
         </div>
         <div id="util-status" class="ops-status">Loading utilization…</div>
         <div class="metric-grid" id="util-summary-cards" hidden>
@@ -464,6 +486,39 @@
         <div style="margin-top:16px;display:flex;align-items:center;gap:12px">
           <button class="btn btn-primary" type="button" id="settings-save-btn">Save directory settings</button>
           <span id="settings-save-msg" style="font-size:13px"></span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><h3>Messaging &amp; compliance controls</h3></div>
+        <p style="color:var(--text-muted);font-size:14px;margin-bottom:16px">These preferences stay in this browser for the current workspace. Backend sync is not wired yet, so saving here never changes live assistant or messaging APIs.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="compliance-quiet-start">Quiet hours start</label>
+            <input type="time" id="compliance-quiet-start" value="08:00">
+            <div class="hint">Local time. Default window is 8:00 AM–8:00 PM.</div>
+          </div>
+          <div class="form-group">
+            <label for="compliance-quiet-end">Quiet hours end</label>
+            <input type="time" id="compliance-quiet-end" value="20:00">
+          </div>
+        </div>
+        <div class="compliance-indicator" id="compliance-stop-indicator">
+          <span class="staff-badge">STOP opt-out enabled</span>
+          <p>Customers can reply STOP to opt out of follow-up messages. This control stays on.</p>
+        </div>
+        <div class="form-group">
+          <label for="compliance-disclosure">AI identity disclosure</label>
+          <textarea id="compliance-disclosure" rows="3" placeholder="Hi, I'm an AI assistant for your business. I can answer questions and book appointments."></textarea>
+          <div class="hint">Shown so customers know they are talking with an AI assistant.</div>
+        </div>
+        <label class="check-row" for="compliance-owner-approval">
+          <input type="checkbox" id="compliance-owner-approval" checked>
+          <span>Require owner approval before sending outbound messages</span>
+        </label>
+        <div style="margin-top:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <button class="btn btn-primary" type="button" id="compliance-save-btn">Save compliance preferences</button>
+          <span id="compliance-save-msg" style="font-size:13px"></span>
         </div>
       </div>
     </div>
@@ -623,29 +678,35 @@ async function dashApi(path) {
   return r.json();
 }
 
-function showSignInPrompt(slug) {
-  const main = document.querySelector('.dashboard-content') || document.querySelector('main');
-  if (!main) return;
-  main.innerHTML = `
-    <div style="max-width:480px;margin:80px auto;text-align:center">
-      <div style="font-size:48px;margin-bottom:16px">🔒</div>
-      <h2 style="margin-bottom:8px">Sign in to view your dashboard</h2>
-      <p style="color:var(--text-muted);font-size:15px;margin-bottom:32px">
-        Your session has expired or you're not signed in.<br>
-        Enter your email to get a new sign-in link.
-      </p>
-      <div style="display:flex;gap:8px;max-width:360px;margin:0 auto">
-        <input type="email" id="signin-email" class="input" placeholder="you@example.com"
-          style="flex:1" value="${getSession().email || ''}">
-        <button class="btn btn-primary" id="signin-btn">Send link →</button>
-      </div>
-      <p class="muted small" style="margin-top:16px" id="signin-msg"></p>
-    </div>`;
+function setProviderLocked(locked) {
+  const gate = document.getElementById('provider-gate');
+  const app = document.getElementById('provider-app');
+  const chrome = document.getElementById('provider-auth-chrome');
+  if (gate) gate.hidden = !locked;
+  if (app) app.hidden = locked;
+  if (chrome) chrome.hidden = locked;
+}
 
-  document.getElementById('signin-btn').addEventListener('click', async () => {
-    const email = document.getElementById('signin-email').value.trim();
-    if (!email) return;
+let _providerSignInBound = false;
+
+function showSignInPrompt(slug) {
+  setProviderLocked(true);
+  const emailInput = document.getElementById('signin-email');
+  const msg = document.getElementById('signin-msg');
+  if (emailInput && !emailInput.value) emailInput.value = getSession().email || '';
+  if (msg) { msg.hidden = true; msg.textContent = ''; }
+  const form = document.getElementById('provider-signin-form');
+  if (!form || _providerSignInBound) return;
+  _providerSignInBound = true;
+  form.addEventListener('submit', async (evt) => {
+    evt.preventDefault();
+    const email = (document.getElementById('signin-email').value || '').trim();
     const btn = document.getElementById('signin-btn');
+    const status = document.getElementById('signin-msg');
+    if (!email) {
+      if (status) { status.hidden = false; status.textContent = 'Enter the email for your ReachAI workspace.'; }
+      return;
+    }
     btn.disabled = true; btn.textContent = 'Sending…';
     try {
       await fetch(API_BASE + '/v1/auth/request-link', {
@@ -653,10 +714,10 @@ function showSignInPrompt(slug) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, redirect_to: window.location.href }),
       });
-      document.getElementById('signin-msg').textContent = `✓ Check ${email} for your sign-in link.`;
+      if (status) { status.hidden = false; status.style.color = 'var(--teal)'; status.textContent = `Check ${email} for your sign-in link.`; }
     } catch (e) {
-      document.getElementById('signin-msg').textContent = 'Could not send link — try again.';
-      btn.disabled = false; btn.textContent = 'Send link →';
+      if (status) { status.hidden = false; status.style.color = '#A32D2D'; status.textContent = 'Could not send link — try again.'; }
+      btn.disabled = false; btn.textContent = 'Send sign-in link';
     }
   });
 }
@@ -1330,11 +1391,25 @@ async function loadDashboard() {
   const sess = getSession();
   const slug = urlSlug || sess.slug;
 
-  // No session token at all — show sign-in immediately
+  setProviderLocked(true);
+
+  // Stay on the login gate until ReachAI confirms the session.
   if (!sess.session_token) {
     showSignInPrompt(slug);
     return;
   }
+
+  let me;
+  try {
+    me = await dashApi('/v1/auth/me');
+  } catch (e) {
+    showSignInPrompt(slug);
+    return;
+  }
+
+  setProviderLocked(false);
+  const initials = (me.email || '').slice(0, 2).toUpperCase();
+  document.getElementById('dash-user-initials').textContent = initials || '?';
 
   _currentSlug = slug;
   try {
@@ -1350,15 +1425,6 @@ async function loadDashboard() {
       '<p style="color:var(--text-muted);font-size:14px">No workspace loaded. <a href="get-started.html">Start setup →</a></p>';
     document.getElementById('dash-embed-code').textContent = '(no workspace)';
     return;
-  }
-
-  // Load user email — 401 here means token is expired
-  try {
-    const me = await dashApi('/v1/auth/me');
-    const initials = (me.email || '').slice(0, 2).toUpperCase();
-    document.getElementById('dash-user-initials').textContent = initials || '?';
-  } catch (e) {
-    if (e instanceof AuthError) { showSignInPrompt(slug); return; }
   }
 
   // Load workspace
