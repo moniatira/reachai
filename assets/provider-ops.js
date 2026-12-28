@@ -16,7 +16,16 @@
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeColor(color) {
+    return /^#[0-9a-fA-F]{6}$/.test(String(color || '')) ? String(color) : '#175A74';
+  }
+
+  function slugPath(slug) {
+    return encodeURIComponent(slug || '');
   }
 
   function isoDate(d) {
@@ -93,7 +102,8 @@
   }
 
   function csvEscape(value) {
-    const text = String(value == null ? '' : value);
+    let text = String(value == null ? '' : value);
+    if (/^[=+\-@\t\r]/.test(text)) text = "'" + text;
     if (/[",\n\r]/.test(text)) return '"' + text.replace(/"/g, '""') + '"';
     return text;
   }
@@ -187,7 +197,7 @@
     if (!_currentSlug) return;
     if (btn) { btn.disabled = true; btn.textContent = 'Exporting…'; }
     try {
-      const appts = await apiGet('/v1/workspaces/' + _currentSlug + '/appointments?limit=500');
+      const appts = await apiGet('/v1/workspaces/' + slugPath(_currentSlug) + '/appointments?limit=500');
       _lastBookings = Array.isArray(appts) ? appts : [];
       const rows = [[
         'id', 'customer_name', 'customer_email', 'service_name', 'channel',
@@ -377,7 +387,7 @@
     }
     if (msg) { msg.style.color = 'var(--text-muted)'; msg.textContent = 'Saving…'; }
     try {
-      _workspace = await dashApiPatch('/v1/workspaces/' + slug + '/settings', body);
+      _workspace = await dashApiPatch('/v1/workspaces/' + slugPath(slug) + '/settings', body);
       fillSettingsForm();
       if (msg) { msg.style.color = 'var(--teal)'; msg.textContent = '✓ Saved'; }
     } catch (e) {
@@ -392,7 +402,7 @@
     const routing = document.getElementById('booking-routing-select').value;
     if (msg) { msg.style.color = 'var(--text-muted)'; msg.textContent = 'Saving…'; }
     try {
-      _workspace = await dashApiPatch('/v1/workspaces/' + slug + '/settings', { booking_routing: routing });
+      _workspace = await dashApiPatch('/v1/workspaces/' + slugPath(slug) + '/settings', { booking_routing: routing });
       if (msg) { msg.style.color = 'var(--teal)'; msg.textContent = '✓ Saved'; }
     } catch (e) {
       if (msg) { msg.style.color = '#A32D2D'; msg.textContent = 'Save failed — ' + e.message; }
@@ -407,7 +417,7 @@
       return;
     }
     el.innerHTML = _staff.map(function (s) {
-      const color = s.color || '#175A74';
+      const color = safeColor(s.color);
       const active = s.is_active !== false;
       return '<div class="staff-row" data-staff-id="' + esc(s.id) + '">' +
         '<span class="staff-swatch" style="background:' + esc(color) + '"></span>' +
@@ -433,13 +443,13 @@
     if (!_currentSlug || !el) return;
     el.innerHTML = '<div class="ops-status">Loading staff…</div>';
     try {
-      const list = await apiGet('/v1/workspaces/' + _currentSlug + '/staff');
+      const list = await apiGet('/v1/workspaces/' + slugPath(_currentSlug) + '/staff');
       _staff = Array.isArray(list) ? list : [];
       renderStaffList();
       fillStaffFilter();
     } catch (e) {
       _staff = [];
-      el.innerHTML = '<div class="ops-status">Could not load staff. The server may be waking up. <button class="btn btn-ghost btn-sm" type="button" onclick="window.reloadStaff && window.reloadStaff()">Try again</button></div>';
+      el.innerHTML = '<div class="ops-status">Could not load staff. The server may be waking up. <button class="btn btn-ghost btn-sm" type="button" data-staff-retry>Try again</button></div>';
     }
   }
 
@@ -460,7 +470,7 @@
     document.getElementById('staff-form-role').value = staff ? (staff.role || '') : '';
     document.getElementById('staff-form-email').value = staff ? (staff.email || '') : '';
     document.getElementById('staff-form-phone').value = staff ? (staff.phone || '') : '';
-    document.getElementById('staff-form-color').value = (staff && staff.color) || STAFF_COLORS[_staff.length % STAFF_COLORS.length];
+    document.getElementById('staff-form-color').value = safeColor((staff && staff.color) || STAFF_COLORS[_staff.length % STAFF_COLORS.length]);
     document.getElementById('staff-form-capacity').value = staff && staff.daily_capacity_minutes != null ? staff.daily_capacity_minutes : '';
     document.getElementById('staff-form-provider').value = (staff && staff.calendar_provider) || 'internal';
     document.getElementById('staff-modal-msg').textContent = '';
@@ -480,7 +490,7 @@
       name: name,
       role: document.getElementById('staff-form-role').value.trim() || null,
       phone: document.getElementById('staff-form-phone').value.trim() || null,
-      color: document.getElementById('staff-form-color').value,
+      color: safeColor(document.getElementById('staff-form-color').value),
       calendar_provider: document.getElementById('staff-form-provider').value,
     };
     const email = document.getElementById('staff-form-email').value.trim();
@@ -490,14 +500,14 @@
     msg.textContent = 'Saving…';
     try {
       let saved;
-      if (id) saved = await dashApiPatch('/v1/workspaces/' + slug + '/staff/' + encodeURIComponent(id), body);
-      else saved = await dashApiPost('/v1/workspaces/' + slug + '/staff', body);
+      if (id) saved = await dashApiPatch('/v1/workspaces/' + slugPath(slug) + '/staff/' + encodeURIComponent(id), body);
+      else saved = await dashApiPost('/v1/workspaces/' + slugPath(slug) + '/staff', body);
       closeModal('staff-modal');
       await loadStaff();
       if (!id && (body.calendar_provider === 'google' || body.calendar_provider === 'outlook')) {
         await linkStaffCalendar(saved.id, body.calendar_provider, saved.name);
       } else if (body.calendar_provider === 'internal') {
-        await dashApiPost('/v1/workspaces/' + slug + '/staff/' + encodeURIComponent(saved.id) + '/calendar', { provider: 'internal' });
+        await dashApiPost('/v1/workspaces/' + slugPath(slug) + '/staff/' + encodeURIComponent(saved.id) + '/calendar', { provider: 'internal' });
         await loadStaff();
       }
     } catch (e) {
@@ -509,7 +519,7 @@
     const staff = _staff.find(function (s) { return s.id === id; });
     if (!staff) return;
     try {
-      await dashApiPatch('/v1/workspaces/' + _currentSlug + '/staff/' + encodeURIComponent(id), { is_active: staff.is_active === false });
+      await dashApiPatch('/v1/workspaces/' + slugPath(_currentSlug) + '/staff/' + encodeURIComponent(id), { is_active: staff.is_active === false });
       await loadStaff();
     } catch (e) {
       alert('Could not update staff member: ' + e.message);
@@ -521,7 +531,7 @@
     if (!staff) return;
     if (!confirm('Remove ' + staff.name + ' from this workspace?')) return;
     try {
-      await dashApiDelete('/v1/workspaces/' + _currentSlug + '/staff/' + encodeURIComponent(id));
+      await dashApiDelete('/v1/workspaces/' + slugPath(_currentSlug) + '/staff/' + encodeURIComponent(id));
       await loadStaff();
     } catch (e) {
       alert('Could not delete staff member: ' + e.message);
@@ -532,9 +542,14 @@
     const slug = _currentSlug;
     if (provider === 'internal' || provider === 'calendly') {
       try {
-        const result = await dashApiPost('/v1/workspaces/' + slug + '/staff/' + encodeURIComponent(staffId) + '/calendar', { provider: provider });
+        const result = await dashApiPost('/v1/workspaces/' + slugPath(slug) + '/staff/' + encodeURIComponent(staffId) + '/calendar', { provider: provider });
         if (result && result.needs_oauth && result.connect_url) {
-          window.open(result.connect_url, 'reachai_oauth', 'width=600,height=720');
+          try {
+            const connect = new URL(result.connect_url, API_BASE);
+            if (connect.origin === new URL(API_BASE).origin) {
+              window.open(connect.href, 'reachai_oauth', 'noopener,noreferrer,width=600,height=720');
+            }
+          } catch (err) {}
         }
         await loadStaff();
       } catch (e) {
@@ -542,17 +557,13 @@
       }
       return;
     }
-    let connectUrl = API_BASE + '/v1/' + provider + '/connect/' + encodeURIComponent(slug) +
+    let connectUrl = API_BASE + '/v1/' + encodeURIComponent(provider) + '/connect/' + slugPath(slug) +
       '?staff_id=' + encodeURIComponent(staffId);
     if (staffName) connectUrl += '&staff_name=' + encodeURIComponent(staffName);
-    const popup = window.open(connectUrl, 'reachai_oauth', 'width=600,height=720');
-    if (!popup) {
-      alert('Please allow popups for this page, then try connecting again.');
-      return;
-    }
+    const popup = window.open(connectUrl, 'reachai_oauth', 'noopener,noreferrer,width=600,height=720');
     const started = Date.now();
     const timer = setInterval(async function () {
-      if (popup.closed || Date.now() - started > 180000) {
+      if ((popup && popup.closed) || Date.now() - started > 180000) {
         clearInterval(timer);
         await loadStaff();
       }
@@ -639,7 +650,7 @@
       return;
     }
     el.innerHTML = events.map(function (ev) {
-      const color = ev.staff_color || '#175A74';
+      const color = safeColor(ev.staff_color);
       const kind = ev.kind === 'busy' ? 'Busy' : (ev.status === 'cancelled' ? 'Cancelled' : 'Booking');
       const title = ev.kind === 'busy'
         ? ((ev.staff_name || 'Staff') + ' is busy')
@@ -669,7 +680,7 @@
     try {
       if (!_staff.length) {
         try {
-          const list = await apiGet('/v1/workspaces/' + _currentSlug + '/staff');
+          const list = await apiGet('/v1/workspaces/' + slugPath(_currentSlug) + '/staff');
           _staff = Array.isArray(list) ? list : [];
           fillStaffFilter();
         } catch (e) {}
@@ -680,11 +691,11 @@
         _lastUtil = util;
         renderOwnerUtilization(util);
       } else {
-        util = await apiGet('/v1/workspaces/' + _currentSlug + '/utilization?start_date=' + encodeURIComponent(range.start) + '&end_date=' + encodeURIComponent(range.end));
+        util = await apiGet('/v1/workspaces/' + slugPath(_currentSlug) + '/utilization?start_date=' + encodeURIComponent(range.start) + '&end_date=' + encodeURIComponent(range.end));
         _lastUtil = util;
         renderUtilization(util);
       }
-      let calPath = '/v1/workspaces/' + _currentSlug + '/master-calendar?start_date=' + encodeURIComponent(range.start) + '&end_date=' + encodeURIComponent(range.end);
+      let calPath = '/v1/workspaces/' + slugPath(_currentSlug) + '/master-calendar?start_date=' + encodeURIComponent(range.start) + '&end_date=' + encodeURIComponent(range.end);
       if (staffId) calPath += '&staff_id=' + encodeURIComponent(staffId);
       const cal = await apiGet(calPath);
       renderMasterCalendar(cal);
@@ -734,7 +745,9 @@
     document.getElementById('staff-list').addEventListener('click', function (ev) {
       const t = ev.target;
       if (!(t instanceof HTMLElement)) return;
-      if (t.dataset.staffEdit) {
+      if (t.dataset.staffRetry !== undefined) {
+        loadStaff();
+      } else if (t.dataset.staffEdit) {
         const staff = _staff.find(function (s) { return s.id === t.dataset.staffEdit; });
         if (staff) openStaffModal(staff);
       } else if (t.dataset.staffToggle) {

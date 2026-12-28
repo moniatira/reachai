@@ -19,7 +19,8 @@
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
   function firstDefined() {
@@ -60,7 +61,8 @@
   }
 
   function csvEscape(value) {
-    const text = String(value == null ? '' : value);
+    let text = String(value == null ? '' : value);
+    if (/^[=+\-@\t\r]/.test(text)) text = "'" + text;
     if (/[",\n\r]/.test(text)) return '"' + text.replace(/"/g, '""') + '"';
     return text;
   }
@@ -397,7 +399,7 @@
           showGate('Enter the founder admin API key.');
           return;
         }
-        loadOverview(key, true);
+        loadOverview(key, !!(($('admin-remember-key') || {}).checked));
       });
     }
     const exportBtn = $('admin-export-btn');

@@ -1,6 +1,5 @@
 # ReachAI
 User-agent: *
 Allow: /
-Disallow: /provider.html
 
 Sitemap: https://reachaiapp.com/sitemap.xml
