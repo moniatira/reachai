@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Founder admin · ReachAI</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="ReachAI founder admin dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body class="admin-page">
+
+<header>
+  <div class="container">
+    <div class="nav">
+      <a href="index.html" class="logo">
+        <span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="#fff"/><circle cx="8.5" cy="10" r="1.15" fill="#175A74"/><circle cx="12" cy="10" r="1.15" fill="#175A74"/><circle cx="15.5" cy="10" r="1.15" fill="#175A74"/></svg></span>
+        ReachAI
+      </a>
+      <div class="nav-actions">
+        <span class="admin-kicker">Founder admin</span>
+        <button class="btn btn-ghost btn-sm" type="button" id="admin-signout-btn" hidden>Sign out / Clear key</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="admin-shell">
+  <section class="admin-gate" id="admin-gate">
+    <div class="admin-gate-card">
+      <p class="admin-kicker">Internal</p>
+      <h1>Founder dashboard</h1>
+      <p class="admin-lead">Enter the founder <code>ADMIN_API_KEY</code> to load workspace signups, usage, and directory opt-ins. The key stays in this browser tab only.</p>
+      <form id="admin-signin-form" autocomplete="off">
+        <div class="form-group">
+          <label for="admin-api-key">Admin API key</label>
+          <input type="password" id="admin-api-key" name="admin-api-key" autocomplete="off" spellcheck="false" placeholder="Paste ADMIN_API_KEY">
+        </div>
+        <label class="check-row" for="admin-remember-key">
+          <input type="checkbox" id="admin-remember-key" checked>
+          <span>Remember this key for the current browser tab</span>
+        </label>
+        <div class="admin-gate-actions">
+          <button class="btn btn-brand" type="submit" id="admin-signin-btn">Open dashboard</button>
+        </div>
+        <p class="admin-error" id="admin-gate-error" role="alert" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="admin-app" id="admin-app" hidden>
+    <div class="dash-header">
+      <div>
+        <h2>ReachAI overview</h2>
+        <p>Live totals from <code>/v1/admin/overview</code>. Free early access — no paid lockouts.</p>
+      </div>
+      <div class="admin-header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" id="admin-refresh-btn">Refresh</button>
+        <button class="btn btn-brand btn-sm" type="button" id="admin-export-btn">Export workspaces CSV</button>
+      </div>
+    </div>
+
+    <p class="admin-status" id="admin-status">Loading overview…</p>
+    <div class="admin-kpi-grid" id="admin-kpi-grid"></div>
+
+    <div class="panel">
+      <div class="panel-header admin-table-header">
+        <h3>Recent workspaces</h3>
+        <span class="admin-count" id="admin-workspace-count"></span>
+      </div>
+      <div class="admin-filters">
+        <label>Search
+          <input type="search" id="admin-search" placeholder="Name, slug, email, zip…">
+        </label>
+        <label>Category
+          <select id="admin-category-filter">
+            <option value="">All categories</option>
+          </select>
+        </label>
+        <label>Directory
+          <select id="admin-directory-filter">
+            <option value="">All listings</option>
+            <option value="yes">Opted in</option>
+            <option value="no">Not listed</option>
+          </select>
+        </label>
+      </div>
+      <div class="admin-table-wrap" id="admin-table-wrap">
+        <div class="ops-status">Loading workspaces…</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/ops-console.js"></script>
+</body>
+</html>
