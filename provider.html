@@ -837,12 +837,6 @@ function renderCalendarTab(status, slug) {
     const healthBadge = conn.healthy
       ? '<span class="connected-pill">Active</span>'
       : '<span class="connected-pill" style="background:#FEF2F2;color:#A32D2D">Issue — reconnect</span>';
-    const reconnectUrl = provider
-      ? (conn.staff_name
-        ? `${API_BASE}/v1/${provider}/connect/${slugPath(slug)}?staff_name=${encodeURIComponent(conn.staff_name)}`
-        : `${API_BASE}/v1/${provider}/connect/${slugPath(slug)}`)
-      : '';
-
     html += `
       <div style="display:flex;align-items:center;gap:14px;padding:14px;background:var(--paper);border-radius:10px;margin-bottom:10px">
         <div class="integration-logo ${_esc(logoClass)}" style="margin:0;flex-shrink:0;width:40px;height:40px;font-size:16px">${_esc(logoChar)}</div>
@@ -851,7 +845,7 @@ function renderCalendarTab(status, slug) {
           <div style="font-size:12px;color:var(--text-muted)">${_esc(providerName)}${conn.account_email && conn.staff_name ? ' · ' + _esc(conn.account_email) : ''}</div>
         </div>
         ${healthBadge}
-        ${reconnectUrl ? `<a href="${_esc(reconnectUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" style="text-decoration:none;flex-shrink:0">Reconnect</a>` : ''}
+        ${provider ? `<button type="button" class="btn btn-ghost btn-sm" style="flex-shrink:0" data-cal-reconnect="${index}">Reconnect</button>` : ''}
         <button type="button" class="btn btn-ghost btn-sm" style="color:#A32D2D;flex-shrink:0" data-cal-disconnect="${index}">Remove</button>
       </div>`;
   });
@@ -872,6 +866,12 @@ function renderCalendarTab(status, slug) {
   });
   panel.querySelectorAll('[data-cal-add-staff]').forEach(btn => {
     btn.addEventListener('click', () => addStaffMember(slug));
+  });
+  panel.querySelectorAll('[data-cal-reconnect]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const conn = status.connections[Number(btn.getAttribute('data-cal-reconnect'))];
+      if (conn) reconnectCalendar(conn, slug);
+    });
   });
   panel.querySelectorAll('[data-cal-disconnect]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -914,18 +914,83 @@ async function disconnectCalendar(disconnectUrl, slug) {
   }
 }
 
+async function calendarConnectRequest(method, path, body) {
+  if (method === 'GET') return dashApi(path);
+  if (method === 'POST') return dashApiPost(path, body || {});
+  if (method === 'PATCH') return dashApiPatch(path, body || {});
+  if (method === 'DELETE') return dashApiDelete(path);
+  throw new Error('Unsupported request.');
+}
+
+async function fetchTicketizedConnectUrl(provider, slug, extras) {
+  if (!window.ReachAICalendarConnect) {
+    throw new Error('Calendar connect helper failed to load.');
+  }
+  return ReachAICalendarConnect.fetchConnectUrl({
+    apiBase: API_BASE,
+    provider: provider,
+    slug: slug,
+    staffId: extras && extras.staffId,
+    staffName: extras && extras.staffName,
+    connectionId: extras && extras.connectionId,
+    request: calendarConnectRequest,
+  });
+}
+
+async function reconnectCalendar(conn, slug) {
+  const provider = conn && ALLOWED_CAL_PROVIDERS[conn.provider] ? conn.provider : '';
+  if (!provider) {
+    alert('Unsupported calendar provider.');
+    return;
+  }
+  const popup = (window.ReachAICalendarConnect && ReachAICalendarConnect.openOauthPopup)
+    ? ReachAICalendarConnect.openOauthPopup()
+    : window.open('about:blank', 'reachai_oauth', 'width=600,height=720');
+  if (!popup) {
+    alert('Please allow popups for this page, then try connecting again.');
+    return;
+  }
+  try {
+    const connectUrl = await fetchTicketizedConnectUrl(provider, slug, {
+      connectionId: conn.connection_id,
+      staffName: conn.staff_name || '',
+    });
+    if (!connectUrl) throw new Error('The server did not return a calendar connect link.');
+    ReachAICalendarConnect.navigateOauthPopup(popup, connectUrl);
+  } catch (e) {
+    try { popup.close(); } catch (closeErr) {}
+    alert('Could not start calendar reconnect: ' + e.message);
+  }
+}
+
 async function connectCalendarFromDashboard(provider, slug, staffName) {
   if (!ALLOWED_CAL_PROVIDERS[provider]) {
     alert('Unsupported calendar provider.');
     return;
   }
-  let connectUrl = `${API_BASE}/v1/${provider}/connect/${slugPath(slug)}`;
-  if (staffName) connectUrl += `?staff_name=${encodeURIComponent(staffName)}`;
 
-  const popup = window.open(connectUrl, 'reachai_oauth', 'noopener,noreferrer,width=600,height=720');
+  const popup = (window.ReachAICalendarConnect && ReachAICalendarConnect.openOauthPopup)
+    ? ReachAICalendarConnect.openOauthPopup()
+    : window.open('about:blank', 'reachai_oauth', 'width=600,height=720');
   if (!popup) {
-    // noopener can make window.open return null even when the tab opened.
+    alert('Please allow popups for this page, then try connecting again.');
+    return;
   }
+
+  let connectUrl = '';
+  try {
+    connectUrl = await fetchTicketizedConnectUrl(provider, slug, { staffName: staffName || '' });
+  } catch (e) {
+    try { popup.close(); } catch (closeErr) {}
+    alert('Could not start calendar authorization: ' + e.message);
+    return;
+  }
+  if (!connectUrl) {
+    try { popup.close(); } catch (closeErr) {}
+    alert('Could not start calendar authorization. Please try again.');
+    return;
+  }
+  ReachAICalendarConnect.navigateOauthPopup(popup, connectUrl);
 
   const statusEl = document.getElementById('staff-connect-status');
   if (statusEl) {
@@ -1663,6 +1728,7 @@ function renderChannelsTab() {
 
 document.addEventListener('DOMContentLoaded', loadDashboard);
 </script>
+<script src="assets/calendar-connect.js"></script>
 <script src="assets/provider-ops.js"></script>
 <script src="assets/site.js"></script>
 
