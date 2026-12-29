@@ -49,13 +49,7 @@ npm run check-env
 
 ## 4. Run
 
-**Terminal 1 — OAuth bridge**
-
-```bash
-npm start
-```
-
-**Terminal 2 — static site**
+**Static site**
 
 ```bash
 cd ../..
@@ -70,7 +64,7 @@ Open **http://127.0.0.1:8765/provider.html** → sign in (`demo`) → **Sign in 
 |--------|-----|
 | `redirect_uri_mismatch` | Redirect URI in Google Console must match `.env` / `GOOGLE_REDIRECT_URI` exactly |
 | `access_denied` | Add your Gmail under OAuth consent screen → Test users |
-| Bridge offline | Run `npm start` in `integrations/calendar` |
+| Bridge offline | The local calendar bridge server is not published with the public site |
 | `invalid_client` | Check client ID and secret in `.env` |
 
 Tokens are stored in `integrations/calendar/data/sessions.json` (local dev only).

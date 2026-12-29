@@ -1,0 +1,4 @@
+# GitHub Pages publishes this repository as the public marketing site.
+# Keep local calendar-bridge server source off the public website.
+exclude:
+  - integrations/calendar/server.mjs

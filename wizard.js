@@ -483,14 +483,41 @@ async function connectCalendar(provider) {
   // Save state so we can resume after OAuth callback
   // The OAuth callback redirects to the API's success page, NOT back here.
   // So we open OAuth in a popup, and poll the calendar status endpoint to detect connection.
-  const connectUrl = `${API_BASE}/v1/${provider}/connect/${state.slug}`;
-  const popup = window.open(connectUrl, 'reachai_oauth', 'width=600,height=720');
+  // Open the popup during the click gesture, then fill it with a freshly minted ticket URL.
+  const popup = (window.ReachAICalendarConnect && ReachAICalendarConnect.openOauthPopup)
+    ? ReachAICalendarConnect.openOauthPopup()
+    : window.open('about:blank', 'reachai_oauth', 'width=600,height=720');
 
   if (!popup) {
     showError('Please allow popups to authorize your calendar, then try again.');
     document.getElementById('cal-status').hidden = true;
     return;
   }
+
+  let connectUrl = '';
+  try {
+    if (!window.ReachAICalendarConnect) throw new Error('Calendar connect helper failed to load.');
+    connectUrl = await ReachAICalendarConnect.fetchConnectUrl({
+      apiBase: API_BASE,
+      provider,
+      slug: state.slug,
+      request: api,
+    });
+  } catch (e) {
+    try { popup.close(); } catch (closeErr) {}
+    showError(`Could not start calendar authorization: ${e.message}`);
+    document.getElementById('cal-status').hidden = true;
+    return;
+  }
+
+  if (!connectUrl) {
+    try { popup.close(); } catch (closeErr) {}
+    showError('Could not start calendar authorization. Please try again.');
+    document.getElementById('cal-status').hidden = true;
+    return;
+  }
+
+  ReachAICalendarConnect.navigateOauthPopup(popup, connectUrl);
 
   // Wait for popup to close, then check status once
   // (polling while open can false-positive on pre-existing connections)

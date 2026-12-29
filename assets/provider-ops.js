@@ -538,29 +538,53 @@
     }
   }
 
+  async function calendarConnectRequest(method, path, body) {
+    if (method === 'GET') return dashApi(path);
+    if (method === 'POST') return dashApiPost(path, body || {});
+    if (method === 'PATCH') return dashApiPatch(path, body || {});
+    if (method === 'DELETE') return dashApiDelete(path);
+    throw new Error('Unsupported request.');
+  }
+
   async function linkStaffCalendar(staffId, provider, staffName) {
     const slug = _currentSlug;
-    if (provider === 'internal' || provider === 'calendly') {
+    if (provider === 'internal') {
       try {
-        const result = await dashApiPost('/v1/workspaces/' + slugPath(slug) + '/staff/' + encodeURIComponent(staffId) + '/calendar', { provider: provider });
-        if (result && result.needs_oauth && result.connect_url) {
-          try {
-            const connect = new URL(result.connect_url, API_BASE);
-            if (connect.origin === new URL(API_BASE).origin) {
-              window.open(connect.href, 'reachai_oauth', 'noopener,noreferrer,width=600,height=720');
-            }
-          } catch (err) {}
-        }
+        await dashApiPost('/v1/workspaces/' + slugPath(slug) + '/staff/' + encodeURIComponent(staffId) + '/calendar', { provider: provider });
         await loadStaff();
       } catch (e) {
         alert('Could not link calendar: ' + e.message);
       }
       return;
     }
-    let connectUrl = API_BASE + '/v1/' + encodeURIComponent(provider) + '/connect/' + slugPath(slug) +
-      '?staff_id=' + encodeURIComponent(staffId);
-    if (staffName) connectUrl += '&staff_name=' + encodeURIComponent(staffName);
-    const popup = window.open(connectUrl, 'reachai_oauth', 'noopener,noreferrer,width=600,height=720');
+    const popup = (window.ReachAICalendarConnect && ReachAICalendarConnect.openOauthPopup)
+      ? ReachAICalendarConnect.openOauthPopup()
+      : window.open('about:blank', 'reachai_oauth', 'width=600,height=720');
+    if (!popup) {
+      alert('Please allow popups for this page, then try connecting again.');
+      return;
+    }
+    try {
+      if (!window.ReachAICalendarConnect) throw new Error('Calendar connect helper failed to load.');
+      const connectUrl = await ReachAICalendarConnect.fetchConnectUrl({
+        apiBase: API_BASE,
+        provider: provider,
+        slug: slug,
+        staffId: staffId,
+        staffName: staffName || '',
+        request: calendarConnectRequest,
+      });
+      if (!connectUrl) {
+        try { popup.close(); } catch (closeErr) {}
+        await loadStaff();
+        return;
+      }
+      ReachAICalendarConnect.navigateOauthPopup(popup, connectUrl);
+    } catch (e) {
+      try { popup.close(); } catch (closeErr) {}
+      alert('Could not link calendar: ' + e.message);
+      return;
+    }
     const started = Date.now();
     const timer = setInterval(async function () {
       if ((popup && popup.closed) || Date.now() - started > 180000) {

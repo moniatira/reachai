@@ -2,13 +2,14 @@
 
 Real sign-in for **Google Calendar (Gmail)**, **Microsoft Outlook**, and **Calendly**. Secrets stay in `.env` on this server—never in the browser.
 
+The local bridge server is **not published** with the public marketing site. Production calendar connect goes through the ReachAI API.
+
 ## Quick start
 
 ```bash
 cd integrations/calendar
 cp .env.example .env
 # Fill in OAuth client IDs/secrets (see below)
-npm start
 ```
 
 Serve the site from another terminal (same machine):
@@ -17,7 +18,7 @@ Serve the site from another terminal (same machine):
 python -m http.server 8765
 ```
 
-Open `http://127.0.0.1:8765/provider.html` → **Integrations** → choose provider → **Connect calendar**. You will be redirected to Google / Microsoft / Calendly to approve access, then returned with live busy times.
+Open `http://127.0.0.1:8765/provider.html` and connect Google, Outlook, or Calendly from the signed-in dashboard. Production OAuth is handled by the ReachAI API, not this local bridge.
 
 ## OAuth app setup
 
